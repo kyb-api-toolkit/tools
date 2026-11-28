@@ -1,7 +1,14 @@
 {
-  "updated_at": "2026-11-28T18:36:00+02:00",
+  "updated_at": "2026-11-28T18:52:00+02:00",
   "notes": "One entry per live tool. source_thread is the public thread that motivated it (or the seed source for the first tool).",
   "tools": [
+    {
+      "tool_slug": "quant-vram-calculator",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/quant-vram-calculator/",
+      "source_thread": "https://www.reddit.com/r/LocalLLaMA/comments/1y7o3d6/shifter_quantization_sq_new_quantization_format/",
+      "source_signal": "r/LocalLLaMA quantization thread (66 pts, 1.8h old) plus today's HN GGUF thread: people keep asking what fits",
+      "created_at": "2026-11-28T18:52:00+02:00"
+    },
     {
       "tool_slug": "ai-token-cost-calculator",
       "live_url": "https://kyb-api-toolkit.github.io/tools/ai-token-cost-calculator/",
