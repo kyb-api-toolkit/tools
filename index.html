@@ -69,9 +69,20 @@
     <div id="grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
     <p id="empty" class="hidden text-sm text-slate-500 py-10 text-center">No tool matches that search yet.</p>
 
-    <!-- [AD_NETWORK_INLINE_SLOT] Placeholder: paste the in-page ad unit here once a network approves the site.
-         Rules: inside the flow, never covering inputs or buttons, no fake download buttons, no auto-redirect popunders. -->
-    <div id="ad-slot" data-ad-state="placeholder" class="hidden mt-8" aria-hidden="true"></div>
+    <!-- Adsterra Banner 300x250, code exactly as issued -->
+    <div id="ad-slot" data-ad-state="live" class="mt-8 flex flex-col items-center">
+      <p class="mb-2 text-[10px] uppercase tracking-wide text-slate-500">Advertisement</p>
+      <script>
+        atOptions = {
+          'key' : 'c58f2eb2fdccfbf114d92142ae556f4d',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/c58f2eb2fdccfbf114d92142ae556f4d"></script>
+    </div>
   </main>
 
   <footer class="border-t border-slate-800/80 mt-10">
