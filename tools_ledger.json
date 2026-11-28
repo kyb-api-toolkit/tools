@@ -1,7 +1,14 @@
 {
-  "updated_at": "2026-11-28T18:34:00+02:00",
+  "updated_at": "2026-11-28T18:36:00+02:00",
   "notes": "One entry per live tool. source_thread is the public thread that motivated it (or the seed source for the first tool).",
   "tools": [
+    {
+      "tool_slug": "ai-token-cost-calculator",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/ai-token-cost-calculator/",
+      "source_thread": "https://www.reddit.com/r/ChatGPT/comments/1y7pmqj/is_anyone_else_suddenly_having_contextmanagement/",
+      "source_signal": "r/ChatGPT context-limit complaints; token and API pricing math is a recurring ask. Tool supplied by the user, prices verified 28 Nov 2026 against provider pricing pages.",
+      "created_at": "2026-11-28T18:36:00+02:00"
+    },
     {
       "tool_slug": "attempt-odds",
       "live_url": "https://kyb-api-toolkit.github.io/tools/attempt-odds/",
@@ -21,13 +28,6 @@
       "live_url": "https://kyb-api-toolkit.github.io/tools/fortnite-points/",
       "source_thread": "https://www.reddit.com/r/FortniteCompetitive/comments/1y11as6/a_better_scoring_system_for_tourneys/",
       "source_signal": "r/FortniteCompetitive: 'A better scoring system for tourneys' and 'Kills or placement better for % in ranked?'",
-      "created_at": "2026-11-28T18:32:00+02:00"
-    },
-    {
-      "tool_slug": "token-cost",
-      "live_url": "https://kyb-api-toolkit.github.io/tools/token-cost/",
-      "source_thread": "https://www.reddit.com/r/ChatGPT/comments/1y7pmqj/is_anyone_else_suddenly_having_contextmanagement/",
-      "source_signal": "r/ChatGPT: context-limit complaints, plus recurring token/pricing math questions",
       "created_at": "2026-11-28T18:32:00+02:00"
     },
     {

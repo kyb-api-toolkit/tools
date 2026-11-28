@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Token & API Cost Calculator — Row & Formula</title>
+  <meta name="description" content="Free instant LLM token counter and API pricing calculator. Compare input/output costs across GPT, Claude, Gemini, and DeepSeek models." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #090d16;
+      background-image: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 50%);
+    }
+  </style>
+
+  <!-- ========================================================= -->
+  <!-- PASTE YOUR MONETAG / ADSTERRA HEAD SCRIPT BELOW THIS LINE -->
+  <!-- ========================================================= -->
+
+  <!-- ========================================================= -->
+</head>
+<body class="text-slate-200 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Top Navbar -->
+  <header class="border-b border-slate-800/80 bg-slate-950/70 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../" class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-bold group-hover:bg-emerald-500/20 transition">
+          R&F
+        </div>
+        <span class="font-semibold text-white tracking-tight text-lg">Row & Formula</span>
+      </a>
+      <a href="../" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-emerald-400 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 transition">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        All Free Tools
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Tool Container -->
+  <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <div class="mb-8">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-3">
+        AI & Tech Utility
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-2">
+        LLM Token & API Cost Calculator
+      </h1>
+      <p class="text-slate-400 text-sm">
+        Paste your prompt for a rough token estimate, or type exact token numbers, to compare API costs across current models. Token counts are an estimate, not the provider's tokenizer.
+      </p>
+    </div>
+
+    <!-- Input & Parameters Card -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+      <!-- Left: Prompt Box -->
+      <div class="lg:col-span-7 bg-slate-900/70 border border-slate-800 rounded-2xl p-5 flex flex-col">
+        <div class="flex items-center justify-between mb-2">
+          <label for="prompt-text" class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Sample Prompt Text (counts an estimate as you type)
+          </label>
+          <button id="clear-btn" type="button" class="text-xs text-slate-500 hover:text-slate-300 transition">
+            Clear text
+          </button>
+        </div>
+        <textarea
+          id="prompt-text"
+          rows="6"
+          placeholder="Paste your system prompt or user message here..."
+          class="w-full flex-grow bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/40 transition font-mono leading-relaxed"
+        >You are an expert financial data analyst. Extract all revenue metrics, operating expenses, and net profit margins from the attached quarterly report. Return the output strictly as a validated JSON object with currency normalized to USD.</textarea>
+        <div class="flex items-center justify-between mt-3 text-xs text-slate-500">
+          <span>Characters: <strong id="char-count" class="text-slate-300">0</strong></span>
+          <span>Words: <strong id="word-count" class="text-slate-300">0</strong></span>
+          <span>Est. tokens (estimate): <strong id="est-tokens" class="text-emerald-400">0</strong></span>
+        </div>
+      </div>
+
+      <!-- Right: Scale & Output Settings -->
+      <div class="lg:col-span-5 bg-slate-900/70 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between gap-4">
+        <div class="space-y-4">
+          <div>
+            <label for="input-tokens" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+              Input Tokens per Request
+            </label>
+            <input
+              type="number"
+              id="input-tokens"
+              min="0"
+              value="48"
+              class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-emerald-500/60 transition"
+            />
+          </div>
+
+          <div>
+            <label for="output-tokens" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+              Expected Output Tokens per Request
+            </label>
+            <input
+              type="number"
+              id="output-tokens"
+              min="0"
+              value="600"
+              class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-emerald-500/60 transition"
+            />
+          </div>
+
+          <div>
+            <label for="request-count" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+              Number of API Requests (Scale)
+            </label>
+            <input
+              type="number"
+              id="request-count"
+              min="1"
+              value="1000"
+              class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-emerald-500/60 transition"
+            />
+          </div>
+        </div>
+
+        <button
+          id="copy-share-btn"
+          type="button"
+          class="w-full mt-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-950/50 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+          </svg>
+          <span id="copy-btn-text">Copy Cost Summary & Share Link</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Model Comparison Table -->
+    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <h2 class="text-base font-semibold text-white">Live Model Cost Comparison</h2>
+        <span class="text-xs text-slate-400">Sorted from lowest to highest total cost</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800/80 text-[11px] uppercase tracking-wider text-slate-400 bg-slate-950/40">
+              <th class="py-3 px-5">Model</th>
+              <th class="py-3 px-4">Input / 1M</th>
+              <th class="py-3 px-4">Output / 1M</th>
+              <th class="py-3 px-4">Cost / Request</th>
+              <th class="py-3 px-5 text-right">Total (<span id="table-req-label">1,000</span> reqs)</th>
+            </tr>
+          </thead>
+          <tbody id="results-body" class="divide-y divide-slate-800/60 text-sm">
+            <!-- Rows injected via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Pricing notes -->
+    <div class="mt-4 bg-slate-900/50 border border-slate-800 rounded-2xl p-5">
+      <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Where these prices come from</h3>
+      <ul class="space-y-1.5 text-xs leading-relaxed text-slate-400 list-disc pl-4">
+        <li>Prices are per 1M tokens in USD at the standard tier, checked on <span id="prices-checked">28 Nov 2026</span> against OpenAI, Anthropic, Google and DeepSeek pricing pages.</li>
+        <li>Providers change prices without notice. Check the provider's own page before you budget on these numbers.</li>
+        <li>Gemini 4 Carbon and Argon are $2.00 in / $10.00 out through 30 Nov 2026, then $4.00 / $20.00 from 1 Dec 2026.</li>
+        <li>Gemini 3.8 Flash is $0.75 / $3.75 through 31 Dec 2026, then $1.50 / $7.50 from 1 Jan 2027.</li>
+        <li>DeepSeek rates shown are peak. Off-peak hours, weekends and Chinese public holidays are half price.</li>
+        <li>Claude Haiku 5.5 is the rate for prompts up to 100,000 tokens; above that it is $0.50 in / $2.50 out per 1M.</li>
+        <li>Claude 4.7 and later count roughly 30% more tokens for the same text than older Claude models, so compare outputs with that in mind.</li>
+        <li>Token counts here are an estimate from character and word counts, not the provider's own tokenizer.</li>
+      </ul>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950/50 py-6 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <p>© 2026 Row &amp; Formula Utilities. 100% client-side calculation. Some pages carry ads, which keeps the tools free.</p>
+      <a href="../" class="text-emerald-400 hover:underline">Explore more free tools →</a>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- PASTE YOUR MONETAG / ADSTERRA BODY SCRIPT BELOW THIS LINE -->
+  <!-- ========================================================= -->
+
+  <!-- ========================================================= -->
+
+  <script>
+    // Prices per 1M tokens, USD, standard tier. Checked 28 Nov 2026 against each provider's pricing page.
+    const PRICES_CHECKED = "28 Nov 2026";
+    const MODELS = [
+      { name: "Gemini 3.8 Flash", provider: "Google", inputPer1M: 0.75, outputPer1M: 3.75 },
+      { name: "Gemini 4 Hydrogen", provider: "Google", inputPer1M: 1.50, outputPer1M: 7.50 },
+      { name: "Gemini 4 Carbon", provider: "Google", inputPer1M: 2.00, outputPer1M: 10.00 },
+      { name: "Gemini 4 Neon", provider: "Google", inputPer1M: 3.00, outputPer1M: 15.00 },
+      { name: "GPT-6 Luna", provider: "OpenAI", inputPer1M: 0.10, outputPer1M: 0.50 },
+      { name: "GPT-6.1 Terra", provider: "OpenAI", inputPer1M: 1.00, outputPer1M: 5.00 },
+      { name: "GPT-6.2 Sol", provider: "OpenAI", inputPer1M: 2.00, outputPer1M: 10.00 },
+      { name: "GPT-6.2 Astra", provider: "OpenAI", inputPer1M: 8.00, outputPer1M: 40.00 },
+      { name: "GPT-4o mini", provider: "OpenAI", inputPer1M: 0.15, outputPer1M: 0.60 },
+      { name: "Claude Haiku 5.5", provider: "Anthropic", inputPer1M: 0.10, outputPer1M: 0.50 },
+      { name: "Claude Sonnet 5.5", provider: "Anthropic", inputPer1M: 2.00, outputPer1M: 10.00 },
+      { name: "Claude Opus 5.5", provider: "Anthropic", inputPer1M: 4.00, outputPer1M: 20.00 },
+      { name: "Claude Fable 5.2", provider: "Anthropic", inputPer1M: 8.00, outputPer1M: 40.00 },
+      { name: "DeepSeek V4 Flash (peak)", provider: "DeepSeek", inputPer1M: 0.30, outputPer1M: 1.20 },
+      { name: "DeepSeek V4 Pro (peak)", provider: "DeepSeek", inputPer1M: 1.32, outputPer1M: 3.96 }
+    ];
+
+    const promptTextEl = document.getElementById('prompt-text');
+    const charCountEl = document.getElementById('char-count');
+    const wordCountEl = document.getElementById('word-count');
+    const estTokensEl = document.getElementById('est-tokens');
+    const inputTokensEl = document.getElementById('input-tokens');
+    const outputTokensEl = document.getElementById('output-tokens');
+    const requestCountEl = document.getElementById('request-count');
+    const resultsBodyEl = document.getElementById('results-body');
+    const tableReqLabelEl = document.getElementById('table-req-label');
+    const clearBtn = document.getElementById('clear-btn');
+    const copyShareBtn = document.getElementById('copy-share-btn');
+    const copyBtnText = document.getElementById('copy-btn-text');
+
+    let latestCalculated = [];
+
+    function estimateTokens(text) {
+      if (!text || !text.trim()) return 0;
+      const chars = text.length;
+      const words = text.trim().split(/\s+/).length;
+      return Math.max(1, Math.round((chars / 4 + words * 1.3) / 2));
+    }
+
+    function formatCurrency(val) {
+      if (val === 0) return '$0.00';
+      if (val < 0.0001) return '$' + val.toFixed(6);
+      if (val < 0.01) return '$' + val.toFixed(4);
+      return '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function updateFromPrompt() {
+      const text = promptTextEl.value;
+      const chars = text.length;
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      const tokens = estimateTokens(text);
+
+      charCountEl.textContent = chars.toLocaleString();
+      wordCountEl.textContent = words.toLocaleString();
+      estTokensEl.textContent = tokens.toLocaleString();
+      inputTokensEl.value = tokens;
+      calculateCosts();
+    }
+
+    function calculateCosts() {
+      const inTokens = Math.max(0, parseFloat(inputTokensEl.value) || 0);
+      const outTokens = Math.max(0, parseFloat(outputTokensEl.value) || 0);
+      const reqs = Math.max(1, parseInt(requestCountEl.value, 10) || 1);
+
+      tableReqLabelEl.textContent = reqs.toLocaleString();
+
+      latestCalculated = MODELS.map(model => {
+        const singleCost = (inTokens / 1_000_000) * model.inputPer1M + (outTokens / 1_000_000) * model.outputPer1M;
+        const totalCost = singleCost * reqs;
+        return { ...model, singleCost, totalCost };
+      }).sort((a, b) => a.totalCost - b.totalCost);
+
+      resultsBodyEl.innerHTML = latestCalculated.map((m, idx) => `
+        <tr class="hover:bg-slate-800/40 transition ${idx === 0 ? 'bg-emerald-500/5' : ''}">
+          <td class="py-3.5 px-5 font-medium text-white">
+            <div class="flex items-center gap-2">
+              <span>${m.name}</span>
+              ${idx === 0 ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">Best Value</span>' : ''}
+            </div>
+            <span class="text-[11px] text-slate-500">${m.provider}</span>
+          </td>
+          <td class="py-3.5 px-4 font-mono text-xs text-slate-300">$${m.inputPer1M.toFixed(2)}</td>
+          <td class="py-3.5 px-4 font-mono text-xs text-slate-300">$${m.outputPer1M.toFixed(2)}</td>
+          <td class="py-3.5 px-4 font-mono text-xs text-slate-300">${formatCurrency(m.singleCost)}</td>
+          <td class="py-3.5 px-5 text-right font-mono font-semibold ${idx === 0 ? 'text-emerald-400' : 'text-white'}">
+            ${formatCurrency(m.totalCost)}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    promptTextEl.addEventListener('input', updateFromPrompt);
+    inputTokensEl.addEventListener('input', calculateCosts);
+    outputTokensEl.addEventListener('input', calculateCosts);
+    requestCountEl.addEventListener('input', calculateCosts);
+
+    clearBtn.addEventListener('click', () => {
+      promptTextEl.value = '';
+      updateFromPrompt();
+    });
+
+    copyShareBtn.addEventListener('click', async () => {
+      const inTokens = inputTokensEl.value || 0;
+      const outTokens = outputTokensEl.value || 0;
+      const reqs = requestCountEl.value || 1;
+      const top3 = latestCalculated.slice(0, 3).map(m => `• ${m.name}: ${formatCurrency(m.totalCost)}`).join('\n');
+
+      const summary = `LLM API Cost Estimate (${inTokens} in / ${outTokens} out tokens × ${Number(reqs).toLocaleString()} requests):\n${top3}\n\nCalculated via Row & Formula Free Tools: ${window.location.href}`;
+
+      try {
+        await navigator.clipboard.writeText(summary);
+        copyBtnText.textContent = 'Copied to Clipboard!';
+        setTimeout(() => {
+          copyBtnText.textContent = 'Copy Cost Summary & Share Link';
+        }, 2200);
+      } catch (err) {
+        copyBtnText.textContent = 'Copy failed — select manually';
+      }
+    });
+
+    // Initialize on load
+    updateFromPrompt();
+  </script>
+</body>
+</html>

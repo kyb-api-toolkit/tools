@@ -82,7 +82,7 @@
   </footer>
 
 <script>
-  const TOOLS = [
+  const TOOLS_CATALOG = [
     {
       slug: "attempt-odds",
       title: "Attempt Odds Calculator",
@@ -105,11 +105,11 @@
       keywords: "fortnite fncs scrim scoring placement elims leaderboard"
     },
     {
-      slug: "token-cost",
-      title: "Token and Cost Estimator",
+      slug: "ai-token-cost-calculator",
+      title: "LLM Token & API Cost Calculator",
       category: "AI",
-      desc: "Paste text for a rough token count, how much of a context window it fills, and what a batch of calls costs at your own price.",
-      keywords: "llm tokens context window price cost chatgpt claude estimate"
+      desc: "Paste a prompt for a token estimate, then compare what 1,000 requests cost across current GPT, Claude, Gemini and DeepSeek models.",
+      keywords: "llm tokens api price cost chatgpt claude gemini deepseek openai anthropic estimate budget"
     },
     {
       slug: "json-formatter",
@@ -125,7 +125,7 @@
   const filters = document.getElementById("filters");
   const empty = document.getElementById("empty");
 
-  const categories = ["All", ...Array.from(new Set(TOOLS.map(t => t.category)))];
+  const categories = ["All", ...Array.from(new Set(TOOLS_CATALOG.map(t => t.category)))];
 
   filters.innerHTML = categories.map(c => {
     const active = c === "All";
@@ -134,7 +134,7 @@
       '">' + c + '</button>';
   }).join("");
 
-  document.getElementById("tool-count-badge").textContent = TOOLS.length + " tools live";
+  document.getElementById("tool-count-badge").textContent = TOOLS_CATALOG.length + " tools live";
 
   function card(t) {
     return '<a href="./' + t.slug + '/" class="group block rounded-xl border border-slate-800 bg-slate-900/60 p-5 hover:border-emerald-500/50 hover:bg-slate-900 transition">' +
@@ -149,7 +149,7 @@
 
   function render() {
     const q = state.q.trim().toLowerCase();
-    const list = TOOLS.filter(t => {
+    const list = TOOLS_CATALOG.filter(t => {
       const inCat = state.cat === "All" || t.category === state.cat;
       const hay = (t.title + " " + t.desc + " " + t.category + " " + t.keywords).toLowerCase();
       return inCat && (!q || hay.includes(q));
