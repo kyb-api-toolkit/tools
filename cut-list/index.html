@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut List Calculator - shelves and workbench boards</title>
+<meta name="description" content="Enter the size you want and get the board cut list, piece count and total length for a shelf unit. Runs in your browser.">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  input, select, textarea, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .ad-slot { display: none; }
+</style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-200 antialiased">
+  <div class="mx-auto max-w-3xl px-4 py-6 sm:py-10">
+    <nav class="text-xs text-slate-500"><a href="../" class="hover:text-sky-400">&larr; All tools</a></nav>
+    <h1 class="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl">Cut List Calculator</h1>
+    <p class="mt-2 text-sm leading-relaxed text-slate-400">Give the outside size you want and the thickness of your board. You get the pieces to cut, the length of board to buy, and a note on the joint the numbers assume.</p>
+
+    <section class="mt-5 grid gap-3 sm:grid-cols-2">
+      <label class="text-xs text-slate-400">Width (mm)
+        <input id="w" type="number" value="900" class="mt-1 block w-full rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-slate-100">
+      </label>
+      <label class="text-xs text-slate-400">Depth (mm)
+        <input id="d" type="number" value="300" class="mt-1 block w-full rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-slate-100">
+      </label>
+      <label class="text-xs text-slate-400">Height (mm)
+        <input id="h" type="number" value="1800" class="mt-1 block w-full rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-slate-100">
+      </label>
+      <label class="text-xs text-slate-400">Board thickness (mm)
+        <input id="t" type="number" value="18" class="mt-1 block w-full rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-slate-100">
+      </label>
+      <label class="text-xs text-slate-400">Shelf boards in the middle
+        <input id="n" type="number" min="0" value="3" class="mt-1 block w-full rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-slate-100">
+      </label>
+      <label class="text-xs text-slate-400">Units
+        <select id="unit" class="mt-1 block w-full rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-slate-100">
+          <option value="mm">millimetres</option>
+          <option value="cm">centimetres</option>
+          <option value="in">inches</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="mt-5 rounded-xl border border-sky-900 bg-sky-950/40 p-4">
+      <div class="grid grid-cols-3 gap-3">
+        <div><div class="text-[11px] uppercase tracking-wide text-slate-400">Pieces</div><div id="pieces" class="text-2xl font-bold text-white">0</div></div>
+        <div><div class="text-[11px] uppercase tracking-wide text-slate-400">Board length</div><div id="length" class="text-2xl font-bold text-white">0</div></div>
+        <div><div class="text-[11px] uppercase tracking-wide text-slate-400">Surface</div><div id="area" class="text-2xl font-bold text-white">0</div></div>
+      </div>
+      <div class="mt-3 flex gap-2">
+        <button id="copy" class="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-200 hover:border-slate-500">Copy cut list</button>
+        <button id="share" class="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-200 hover:border-slate-500">Share tool link</button>
+      </div>
+    </section>
+
+    <section class="mt-5">
+      <h2 class="text-xs font-medium uppercase tracking-wide text-slate-400">Cut list</h2>
+      <pre id="out" class="mt-2 overflow-auto rounded-xl border border-slate-800 bg-slate-900 p-3 text-[13px] leading-relaxed text-slate-100"></pre>
+      <p class="mt-2 text-[11px] leading-relaxed text-slate-500">
+        Assumes butt joints: the two sides run the full height and the shelf boards sit between them, so shelf length is
+        width minus two board thicknesses. No allowance for saw kerf or edge banding. Measure twice.
+      </p>
+    </section>
+
+    <!-- AD SLOT (placeholder): paste the ad network tag here once approved.
+         Placement rules: in the page flow, never covering inputs or buttons,
+         no fake download buttons, no auto-redirect popunders on tap. Nothing loads today. -->
+    <div id="ad-slot" data-ad-state="placeholder" class="ad-slot mt-6" aria-hidden="true"></div>
+    <footer class="mt-10 border-t border-slate-800 pt-4 text-xs text-slate-500">
+      <a href="../" class="hover:text-sky-400">More free tools</a> &middot; Built by Row &amp; Formula
+    </footer>
+  </div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+async function copyText(t, btn){
+  try { await navigator.clipboard.writeText(t); } catch(e) {
+    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+  }
+  const old=btn.textContent; btn.textContent='Copied'; setTimeout(()=>btn.textContent=old,1400);
+}
+function shareTool(btn){
+  const url=location.origin+location.pathname;
+  if(navigator.share){ navigator.share({url}).catch(()=>copyText(url,btn)); }
+  else copyText(url,btn);
+}
+
+const FACTOR = {mm: 1, cm: 10, in: 25.4};
+
+function fmt(mm, unit){
+  if(unit === 'in') return (mm/25.4).toFixed(2) + '"';
+  if(unit === 'cm') return (mm/10).toFixed(1) + ' cm';
+  return Math.round(mm) + ' mm';
+}
+
+function calc(){
+  const unit = $('unit').value;
+  const f = FACTOR[unit];
+  const W = parseFloat($('w').value) * f, D = parseFloat($('d').value) * f,
+        H = parseFloat($('h').value) * f, T = parseFloat($('t').value) * f,
+        N = Math.max(0, parseInt($('n').value, 10) || 0);
+  if(!(W > 0 && D > 0 && H > 0 && T > 0)){ $('out').textContent = 'Fill in width, depth, height and thickness with numbers above zero.'; return; }
+  const shelfLen = W - 2*T;
+  if(shelfLen <= 0){ $('out').textContent = 'Width is too small for two boards of this thickness.'; return; }
+  const shelves = N + 2; // top, bottom, plus middles
+  const pieces = [
+    {name: 'Sides', qty: 2, len: H, wid: D},
+    {name: 'Shelves (top, bottom + ' + N + ' middle)', qty: shelves, len: shelfLen, wid: D},
+  ];
+  let totalLen = 0, area = 0, lines = [];
+  pieces.forEach(p => {
+    totalLen += p.qty * p.len;
+    area += p.qty * p.len * p.wid;
+    lines.push(p.qty + ' x  ' + fmt(p.len, unit) + ' long  x  ' + fmt(p.wid, unit) + ' deep   ' + p.name);
+  });
+  const count = pieces.reduce((s,p) => s + p.qty, 0);
+  $('pieces').textContent = count;
+  $('length').textContent = fmt(totalLen, unit);
+  $('area').textContent = (area/1e6).toFixed(2) + ' m2';
+  $('out').textContent = lines.join('\n') + '\n\nOverall: ' + fmt(W, unit) + ' wide, ' + fmt(D, unit) + ' deep, ' + fmt(H, unit) + ' tall.\nBoard to buy: about ' + fmt(totalLen, unit) + ' total length at ' + fmt(D, unit) + ' wide.';
+}
+
+['w','d','h','t','n','unit'].forEach(id => $(id).addEventListener('input', calc));
+$('copy').addEventListener('click', (e) => copyText($('out').textContent, e.currentTarget));
+$('share').addEventListener('click', (e) => shareTool(e.currentTarget));
+calc();
+</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tournament Points Calculator - placement and elims scoring</title>
+<meta name="description" content="Add your games and your scoring rules to get total points, average placement and eliminations. Runs in your browser.">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  input, select, textarea, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .ad-slot { display: none; }
+</style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-200 antialiased">
+  <div class="mx-auto max-w-3xl px-4 py-6 sm:py-10">
+    <nav class="text-xs text-slate-500"><a href="../" class="hover:text-sky-400">&larr; All tools</a></nav>
+    <h1 class="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl">Tournament Points Calculator</h1>
+    <p class="mt-2 text-sm leading-relaxed text-slate-400">Enter each game's placement and eliminations, set the scoring your tournament uses, and get the running total. Useful for scrims and custom events where the points table is not the one on the broadcast.</p>
+
+    <section class="mt-5 rounded-xl border border-slate-800 bg-slate-900/50 p-4">
+      <h2 class="text-xs font-medium uppercase tracking-wide text-slate-400">Scoring</h2>
+      <div class="mt-3 flex flex-wrap items-end gap-4">
+        <label class="text-xs text-slate-400">Points per elimination
+          <input id="elimPts" type="number" step="0.5" value="1" class="mt-1 block w-24 rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-slate-100">
+        </label>
+        <label class="text-xs text-slate-400">Placement points, 1st to 10th
+          <input id="placePts" type="text" value="30,26,24,22,20,18,16,14,12,10" class="mt-1 block w-72 rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-slate-100">
+        </label>
+      </div>
+      <p class="mt-2 text-[11px] leading-relaxed text-slate-500">
+        The numbers above are an example table, not an official format. Replace them with the rules your event uses.
+        Placements outside the list score 0 from placement.
+      </p>
+    </section>
+
+    <section class="mt-5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-medium uppercase tracking-wide text-slate-400">Games</h2>
+        <div class="flex gap-2 text-xs">
+          <button id="addGame" class="rounded-md border border-slate-700 px-2.5 py-1 text-slate-300 hover:border-slate-500">Add game</button>
+          <button id="reset" class="rounded-md border border-slate-700 px-2.5 py-1 text-slate-300 hover:border-slate-500">Reset</button>
+        </div>
+      </div>
+      <div id="games" class="mt-2 space-y-2"></div>
+    </section>
+
+    <section class="mt-5 rounded-xl border border-sky-900 bg-sky-950/40 p-4">
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div><div class="text-[11px] uppercase tracking-wide text-slate-400">Total points</div><div id="total" class="text-2xl font-bold text-white">0</div></div>
+        <div><div class="text-[11px] uppercase tracking-wide text-slate-400">Games</div><div id="nGames" class="text-2xl font-bold text-white">0</div></div>
+        <div><div class="text-[11px] uppercase tracking-wide text-slate-400">Avg placement</div><div id="avgPlace" class="text-2xl font-bold text-white">-</div></div>
+        <div><div class="text-[11px] uppercase tracking-wide text-slate-400">Eliminations</div><div id="elims" class="text-2xl font-bold text-white">0</div></div>
+      </div>
+      <div class="mt-3 flex gap-2">
+        <button id="copy" class="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-200 hover:border-slate-500">Copy result</button>
+        <button id="share" class="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-200 hover:border-slate-500">Share tool link</button>
+      </div>
+    </section>
+
+    <section class="mt-5">
+      <h2 class="text-xs font-medium uppercase tracking-wide text-slate-400">Breakdown</h2>
+      <pre id="table" class="mt-2 overflow-auto rounded-xl border border-slate-800 bg-slate-900 p-3 text-[13px] leading-relaxed text-slate-100"></pre>
+    </section>
+
+    <!-- AD SLOT (placeholder): paste the ad network tag here once approved.
+         Placement rules: in the page flow, never covering inputs or buttons,
+         no fake download buttons, no auto-redirect popunders on tap. Nothing loads today. -->
+    <div id="ad-slot" data-ad-state="placeholder" class="ad-slot mt-6" aria-hidden="true"></div>
+    <footer class="mt-10 border-t border-slate-800 pt-4 text-xs text-slate-500">
+      <a href="../" class="hover:text-sky-400">More free tools</a> &middot; Built by Row &amp; Formula
+    </footer>
+  </div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+async function copyText(t, btn){
+  try { await navigator.clipboard.writeText(t); } catch(e) {
+    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+  }
+  const old=btn.textContent; btn.textContent='Copied'; setTimeout(()=>btn.textContent=old,1400);
+}
+function shareTool(btn){
+  const url=location.origin+location.pathname;
+  if(navigator.share){ navigator.share({url}).catch(()=>copyText(url,btn)); }
+  else copyText(url,btn);
+}
+
+let rows = [{place:1, elims:5}, {place:12, elims:2}, {place:3, elims:8}];
+
+function placeTable(){
+  return $('placePts').value.split(',').map(v => parseFloat(v.trim())).map(v => isNaN(v) ? 0 : v);
+}
+
+function placePoints(place, table){
+  if(!place || place < 1) return 0;
+  return place >= 1 && place <= table.length ? table[place-1] : 0;
+}
+
+function render(){
+  const table = placeTable();
+  const ep = parseFloat($('elimPts').value) || 0;
+  const wrap = $('games');
+  wrap.innerHTML = '';
+  rows.forEach((r, i) => {
+    const div = document.createElement('div');
+    div.className = 'flex items-center gap-2';
+    div.innerHTML = '<span class="w-14 shrink-0 text-xs text-slate-500">Game ' + (i+1) + '</span>'
+      + '<label class="flex items-center gap-1 text-[11px] text-slate-500">place<input data-i="'+i+'" data-k="place" type="number" min="1" value="'+r.place+'" class="w-16 rounded-md border border-slate-700 bg-slate-900 px-2 py-1 text-sm text-slate-100"></label>'
+      + '<label class="flex items-center gap-1 text-[11px] text-slate-500">elims<input data-i="'+i+'" data-k="elims" type="number" min="0" value="'+r.elims+'" class="w-16 rounded-md border border-slate-700 bg-slate-900 px-2 py-1 text-sm text-slate-100"></label>'
+      + '<span class="ml-auto text-xs text-slate-400">' + (placePoints(r.place, table) + (r.elims*ep)) + ' pts</span>'
+      + '<button data-del="'+i+'" class="ml-2 text-xs text-slate-600 hover:text-red-400">remove</button>';
+    wrap.appendChild(div);
+  });
+  wrap.querySelectorAll('input').forEach(inp => inp.addEventListener('input', (e) => {
+    const i = +e.target.dataset.i, k = e.target.dataset.k;
+    rows[i][k] = e.target.value === '' ? 0 : parseFloat(e.target.value);
+    summary();
+  }));
+  wrap.querySelectorAll('button[data-del]').forEach(b => b.addEventListener('click', () => {
+    rows.splice(+b.dataset.del, 1); render();
+  }));
+  summary();
+}
+
+function totals(){
+  const table = placeTable();
+  const ep = parseFloat($('elimPts').value) || 0;
+  let total = 0, elims = 0, placeSum = 0, counted = 0;
+  const lines = [];
+  rows.forEach((r, i) => {
+    const pp = placePoints(r.place, table);
+    const ep2 = r.elims * ep;
+    total += pp + ep2;
+    elims += r.elims;
+    if(r.place > 0){ placeSum += r.place; counted++; }
+    lines.push('Game ' + (i+1) + ': place ' + r.place + ', ' + r.elims + ' elims = ' + (pp + ep2) + ' pts');
+  });
+  return {total, elims, avg: counted ? (placeSum/counted) : null, lines};
+}
+
+function summary(){
+  const t = totals();
+  $('total').textContent = t.total;
+  $('nGames').textContent = rows.length;
+  $('avgPlace').textContent = t.avg ? t.avg.toFixed(1) : '-';
+  $('elims').textContent = t.elims;
+  $('table').textContent = t.lines.join('\n') + '\n\nTotal: ' + t.total + ' points over ' + rows.length + ' games';
+}
+
+$('addGame').addEventListener('click', () => { rows.push({place: rows.length+1, elims:0}); render(); });
+$('reset').addEventListener('click', () => { rows = [{place:1,elims:0}]; render(); });
+$('elimPts').addEventListener('input', summary);
+$('placePts').addEventListener('input', render);
+$('copy').addEventListener('click', (e) => copyText($('table').textContent, e.currentTarget));
+$('share').addEventListener('click', (e) => shareTool(e.currentTarget));
+render();
+</script>
+</body>
+</html>

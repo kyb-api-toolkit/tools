@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Tools - small utilities that run in your browser</title>
-<meta name="description" content="Small free tools that run entirely in your browser: formatters, converters, checkers and calculators. No signup, nothing uploaded.">
+<meta name="description" content="Small free tools that run entirely in your browser: calculators, formatters and checkers. No signup, nothing uploaded.">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>.ad-slot{display:none}</style>
 </head>
@@ -19,6 +19,34 @@
     </header>
 
     <main class="mt-8 grid gap-3 sm:grid-cols-2">
+      <a href="./attempt-odds/" class="block rounded-xl border border-slate-800 bg-slate-900/60 p-5 transition hover:border-sky-600 hover:bg-slate-900">
+        <div class="flex items-start justify-between gap-3">
+          <h2 class="text-base font-semibold text-slate-100">Attempt Odds Calculator</h2>
+          <span class="shrink-0 rounded-full border border-slate-700 px-2 py-0.5 text-[11px] uppercase tracking-wide text-slate-400">odds</span>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-slate-400">Chance per attempt plus how many tries you can afford: real odds of a hit, expected tries, cost to 90%.</p>
+      </a>
+      <a href="./cut-list/" class="block rounded-xl border border-slate-800 bg-slate-900/60 p-5 transition hover:border-sky-600 hover:bg-slate-900">
+        <div class="flex items-start justify-between gap-3">
+          <h2 class="text-base font-semibold text-slate-100">Cut List Calculator</h2>
+          <span class="shrink-0 rounded-full border border-slate-700 px-2 py-0.5 text-[11px] uppercase tracking-wide text-slate-400">build</span>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-slate-400">Outside size in, board cut list out: piece count, lengths and how much board to buy.</p>
+      </a>
+      <a href="./fortnite-points/" class="block rounded-xl border border-slate-800 bg-slate-900/60 p-5 transition hover:border-sky-600 hover:bg-slate-900">
+        <div class="flex items-start justify-between gap-3">
+          <h2 class="text-base font-semibold text-slate-100">Tournament Points Calculator</h2>
+          <span class="shrink-0 rounded-full border border-slate-700 px-2 py-0.5 text-[11px] uppercase tracking-wide text-slate-400">scoring</span>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-slate-400">Add each game's placement and eliminations, set your own points table, get the running total.</p>
+      </a>
+      <a href="./token-cost/" class="block rounded-xl border border-slate-800 bg-slate-900/60 p-5 transition hover:border-sky-600 hover:bg-slate-900">
+        <div class="flex items-start justify-between gap-3">
+          <h2 class="text-base font-semibold text-slate-100">Token and Cost Estimator</h2>
+          <span class="shrink-0 rounded-full border border-slate-700 px-2 py-0.5 text-[11px] uppercase tracking-wide text-slate-400">ai</span>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-slate-400">Paste text for a rough token count, share of a context window, and batch cost at your own price.</p>
+      </a>
       <a href="./json-formatter/" class="block rounded-xl border border-slate-800 bg-slate-900/60 p-5 transition hover:border-sky-600 hover:bg-slate-900">
         <div class="flex items-start justify-between gap-3">
           <h2 class="text-base font-semibold text-slate-100">JSON Formatter and Validator</h2>
@@ -32,9 +60,7 @@
       <p>Built by Row &amp; Formula. Tools are plain HTML and JavaScript: your input never leaves the page.</p>
       <p class="mt-2">Some pages carry ads, which is how the free tools stay free.</p>
     </footer>
-    <!-- AD SLOT (placeholder): paste the ad network tag here once approved.
-         Placement rules: in the page flow, never covering inputs or buttons,
-         no fake download buttons, no auto-redirect popunders on tap. Nothing loads today. -->
+    <!-- AD SLOT (placeholder): paste the ad network tag here once approved. Nothing loads today. -->
     <div id="ad-slot" data-ad-state="placeholder" class="ad-slot mt-6" aria-hidden="true"></div>
   </div>
 </body>

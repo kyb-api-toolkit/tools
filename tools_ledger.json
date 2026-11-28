@@ -1,11 +1,40 @@
 {
-  "updated_at": "2026-11-28T18:30:00+02:00",
+  "updated_at": "2026-11-28T18:34:00+02:00",
+  "notes": "One entry per live tool. source_thread is the public thread that motivated it (or the seed source for the first tool).",
   "tools": [
+    {
+      "tool_slug": "attempt-odds",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/attempt-odds/",
+      "source_thread": "https://www.reddit.com/r/pathofexile/comments/1y7fs04/how_hard_could_making_2120_of_a_specific_imbue_be/",
+      "source_signal": "r/pathofexile, 308 points, 96 comments: 'How hard could making 21/20 of a specific Imbue be?'",
+      "created_at": "2026-11-28T18:33:00+02:00"
+    },
+    {
+      "tool_slug": "cut-list",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/cut-list/",
+      "source_thread": "https://www.reddit.com/r/InternetIsBeautiful/comments/1y0o3v9/free_diy_plans_site_set_the_size_of_a_workbench/",
+      "source_signal": "r/InternetIsBeautiful, 383 points: parametric DIY plans site, size in and cut list out",
+      "created_at": "2026-11-28T18:32:00+02:00"
+    },
+    {
+      "tool_slug": "fortnite-points",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/fortnite-points/",
+      "source_thread": "https://www.reddit.com/r/FortniteCompetitive/comments/1y11as6/a_better_scoring_system_for_tourneys/",
+      "source_signal": "r/FortniteCompetitive: 'A better scoring system for tourneys' and 'Kills or placement better for % in ranked?'",
+      "created_at": "2026-11-28T18:32:00+02:00"
+    },
+    {
+      "tool_slug": "token-cost",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/token-cost/",
+      "source_thread": "https://www.reddit.com/r/ChatGPT/comments/1y7pmqj/is_anyone_else_suddenly_having_contextmanagement/",
+      "source_signal": "r/ChatGPT: context-limit complaints, plus recurring token/pricing math questions",
+      "created_at": "2026-11-28T18:32:00+02:00"
+    },
     {
       "tool_slug": "json-formatter",
       "live_url": "https://kyb-api-toolkit.github.io/tools/json-formatter/",
       "source_thread": "https://news.ycombinator.com/item?id=50676672",
-      "source_note": "seed tool; not tied to one specific request thread",
+      "source_signal": "seed tool to bring the hub up; not tied to one request thread",
       "created_at": "2026-11-28T18:30:00+02:00"
     }
   ]

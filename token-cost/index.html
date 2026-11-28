@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token and Cost Estimator - rough size of a text for LLM pricing</title>
+<meta name="description" content="Paste text to estimate its token count, how much of a context window it fills, and what a batch of calls would cost at a price you enter.">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  input, select, textarea, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .ad-slot { display: none; }
+</style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-200 antialiased">
+  <div class="mx-auto max-w-3xl px-4 py-6 sm:py-10">
+    <nav class="text-xs text-slate-500"><a href="../" class="hover:text-sky-400">&larr; All tools</a></nav>
+    <h1 class="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl">Token and Cost Estimator</h1>
+    <p class="mt-2 text-sm leading-relaxed text-slate-400">Paste the text you plan to send. You get a rough token count, how much of a context window it takes, and the cost of a batch of calls at a price per million tokens that you enter yourself.</p>
+
+    <section class="mt-5">
+      <label for="text" class="text-xs font-medium uppercase tracking-wide text-slate-400">Text</label>
+      <textarea id="text" rows="8" spellcheck="false" class="mt-2 w-full resize-y rounded-xl border border-slate-800 bg-slate-900 p-3 text-[13px] leading-relaxed text-slate-100 outline-none focus:border-sky-600">Summarise this support thread and list the open questions. Customer says the export button returns an empty file since Tuesday, on both Chrome and Safari, and that the file is 0 KB. They already cleared cache and tried another network.</textarea>
+    </section>
+
+    <section class="mt-4 grid gap-3 sm:grid-cols-3">
+      <label class="text-xs text-slate-400">Context window (tokens)
+        <input id="ctx" type="number" value="128000" class="mt-1 block w-full rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-slate-100">
+      </label>
+      <label class="text-xs text-slate-400">Price per 1M input tokens
+        <input id="price" type="number" step="0.01" placeholder="e.g. 3.00" class="mt-1 block w-full rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-slate-100">
+      </label>
+      <label class="text-xs text-slate-400">Number of calls
+        <input id="calls" type="number" value="1000" class="mt-1 block w-full rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-slate-100">
+      </label>
+    </section>
+    <p class="mt-2 text-[11px] leading-relaxed text-slate-500">
+      The context window and the price are yours to fill in: this page does not keep a price list, because those change.
+      Token counts are an estimate from character and word counts, not the model's own tokenizer, so treat them as a planning figure.
+    </p>
+
+    <section class="mt-5 rounded-xl border border-sky-900 bg-sky-950/40 p-4">
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div><div class="text-[11px] uppercase tracking-wide text-slate-400">Characters</div><div id="chars" class="text-xl font-bold text-white">0</div></div>
+        <div><div class="text-[11px] uppercase tracking-wide text-slate-400">Est. tokens</div><div id="tokens" class="text-xl font-bold text-white">0</div></div>
+        <div><div class="text-[11px] uppercase tracking-wide text-slate-400">Context used</div><div id="pct" class="text-xl font-bold text-white">-</div></div>
+        <div><div class="text-[11px] uppercase tracking-wide text-slate-400">Batch cost</div><div id="cost" class="text-xl font-bold text-white">-</div></div>
+      </div>
+      <div class="mt-3 flex gap-2">
+        <button id="copy" class="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-200 hover:border-slate-500">Copy result</button>
+        <button id="share" class="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-200 hover:border-slate-500">Share tool link</button>
+      </div>
+    </section>
+
+    <!-- AD SLOT (placeholder): paste the ad network tag here once approved.
+         Placement rules: in the page flow, never covering inputs or buttons,
+         no fake download buttons, no auto-redirect popunders on tap. Nothing loads today. -->
+    <div id="ad-slot" data-ad-state="placeholder" class="ad-slot mt-6" aria-hidden="true"></div>
+    <footer class="mt-10 border-t border-slate-800 pt-4 text-xs text-slate-500">
+      <a href="../" class="hover:text-sky-400">More free tools</a> &middot; Built by Row &amp; Formula
+    </footer>
+  </div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+async function copyText(t, btn){
+  try { await navigator.clipboard.writeText(t); } catch(e) {
+    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+  }
+  const old=btn.textContent; btn.textContent='Copied'; setTimeout(()=>btn.textContent=old,1400);
+}
+function shareTool(btn){
+  const url=location.origin+location.pathname;
+  if(navigator.share){ navigator.share({url}).catch(()=>copyText(url,btn)); }
+  else copyText(url,btn);
+}
+
+function estimateTokens(s){
+  if(!s.trim()) return 0;
+  const chars = s.length;
+  const words = s.trim().split(/\s+/).length;
+  // two cheap heuristics, averaged: ~4 characters per token, ~1.33 tokens per word
+  return Math.round((chars/4 + words*1.33) / 2);
+}
+
+function calc(){
+  const s = $('text').value;
+  const t = estimateTokens(s);
+  const ctx = parseFloat($('ctx').value) || 0;
+  const price = parseFloat($('price').value);
+  const calls = parseFloat($('calls').value) || 0;
+  $('chars').textContent = s.length.toLocaleString();
+  $('tokens').textContent = t.toLocaleString();
+  $('pct').textContent = ctx > 0 ? (t/ctx*100).toFixed(2) + '%' : '-';
+  if(isNaN(price)){ $('cost').textContent = '-'; }
+  else {
+    const total = (t * calls) / 1e6 * price;
+    $('cost').textContent = '$' + total.toFixed(total < 1 ? 4 : 2);
+  }
+}
+
+['text','ctx','price','calls'].forEach(id => $(id).addEventListener('input', calc));
+$('copy').addEventListener('click', (e) => copyText(
+  'Characters: ' + $('chars').textContent + '\nEstimated tokens: ' + $('tokens').textContent
+  + '\nContext used: ' + $('pct').textContent + '\nBatch cost: ' + $('cost').textContent, e.currentTarget));
+$('share').addEventListener('click', (e) => shareTool(e.currentTarget));
+calc();
+</script>
+</body>
+</html>
