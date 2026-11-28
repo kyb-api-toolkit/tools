@@ -1,0 +1,12 @@
+{
+  "updated_at": "2026-11-28T18:30:00+02:00",
+  "tools": [
+    {
+      "tool_slug": "json-formatter",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/json-formatter/",
+      "source_thread": "https://news.ycombinator.com/item?id=50676672",
+      "source_note": "seed tool; not tied to one specific request thread",
+      "created_at": "2026-11-28T18:30:00+02:00"
+    }
+  ]
+}

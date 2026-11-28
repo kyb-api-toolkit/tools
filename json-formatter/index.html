@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON Formatter and Validator - format, minify, find the error</title>
+<meta name="description" content="Paste JSON to format it, minify it, or see the exact line where the syntax breaks. Runs in your browser.">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  textarea, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .ad-slot { display: none; }
+</style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-200 antialiased">
+  <div class="mx-auto max-w-3xl px-4 py-6 sm:py-10">
+    <nav class="text-xs text-slate-500"><a href="../" class="hover:text-sky-400">&larr; All tools</a></nav>
+    <h1 class="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl">JSON Formatter and Validator</h1>
+    <p class="mt-2 text-sm leading-relaxed text-slate-400">
+      Paste JSON below. Format it with clean indentation, minify it for sending, or find the exact spot where it breaks.
+      The text is parsed in this page, so nothing is sent anywhere.
+    </p>
+
+    <section class="mt-5">
+      <div class="flex items-center justify-between">
+        <label for="input" class="text-xs font-medium uppercase tracking-wide text-slate-400">Your JSON</label>
+        <div class="flex gap-2 text-xs">
+          <button id="example" class="rounded-md border border-slate-700 px-2.5 py-1 text-slate-300 hover:border-slate-500">Load example</button>
+          <button id="clear" class="rounded-md border border-slate-700 px-2.5 py-1 text-slate-300 hover:border-slate-500">Clear</button>
+        </div>
+      </div>
+      <textarea id="input" rows="10" spellcheck="false" autocomplete="off"
+        class="mt-2 w-full resize-y rounded-xl border border-slate-800 bg-slate-900 p-3 text-[13px] leading-relaxed text-slate-100 outline-none focus:border-sky-600"></textarea>
+    </section>
+
+    <div class="mt-3 flex flex-wrap items-center gap-2">
+      <button id="format" class="rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-500">Format</button>
+      <button id="minify" class="rounded-lg border border-slate-700 px-4 py-2 text-sm font-medium text-slate-200 hover:border-slate-500">Minify</button>
+      <label class="ml-1 flex items-center gap-2 text-xs text-slate-400">
+        <input id="sort" type="checkbox" class="h-4 w-4 rounded border-slate-700 bg-slate-900"> sort keys
+      </label>
+      <label class="ml-1 flex items-center gap-2 text-xs text-slate-400">
+        <select id="indent" class="rounded-md border border-slate-700 bg-slate-900 px-2 py-1 text-slate-200">
+          <option value="2">2 spaces</option>
+          <option value="4">4 spaces</option>
+          <option value="tab">tabs</option>
+        </select>
+      </label>
+    </div>
+
+    <p id="status" class="mt-3 hidden rounded-lg border px-3 py-2 text-sm"></p>
+
+    <section id="outwrap" class="mt-4 hidden">
+      <div class="flex items-center justify-between">
+        <label class="text-xs font-medium uppercase tracking-wide text-slate-400">Result</label>
+        <div class="flex gap-2 text-xs">
+          <button id="copy" class="rounded-md border border-slate-700 px-2.5 py-1 text-slate-300 hover:border-slate-500">Copy result</button>
+          <button id="share" class="rounded-md border border-slate-700 px-2.5 py-1 text-slate-300 hover:border-slate-500">Share tool link</button>
+        </div>
+      </div>
+      <pre id="output" class="mt-2 max-h-96 overflow-auto rounded-xl border border-slate-800 bg-slate-900 p-3 text-[13px] leading-relaxed text-slate-100"></pre>
+      <p id="stats" class="mt-2 text-xs text-slate-500"></p>
+    </section>
+
+    <!-- AD SLOT (placeholder): paste the ad network tag here once approved.
+         Placement rules: in the page flow, never covering inputs or buttons,
+         no fake download buttons, no auto-redirect popunders on tap. Nothing loads today. -->
+    <div id="ad-slot" data-ad-state="placeholder" class="ad-slot mt-6" aria-hidden="true"></div>
+
+    <footer class="mt-10 border-t border-slate-800 pt-4 text-xs text-slate-500">
+      <a href="../" class="hover:text-sky-400">More free tools</a> &middot; Built by Row &amp; Formula
+    </footer>
+  </div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const EXAMPLE = '{"order_id":"A-1042","customer":{"name":"Mona","email":"mona@example.com"},"items":[{"sku":"TMPL-01","qty":2,"price":12.5},{"sku":"TMPL-02","qty":1,"price":7}],"paid":true,"note":"rush, ship today"}';
+
+async function copyText(t, btn){
+  try { await navigator.clipboard.writeText(t); } catch(e) {
+    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+  }
+  const old=btn.textContent; btn.textContent='Copied'; setTimeout(()=>btn.textContent=old,1400);
+}
+function shareTool(btn){
+  const url=location.origin+location.pathname;
+  if(navigator.share){ navigator.share({url}).catch(()=>copyText(url,btn)); }
+  else copyText(url,btn);
+}
+
+function showStatus(kind, msg){
+  const el = $('status');
+  el.classList.remove('hidden','border-red-800','bg-red-950','text-red-200','border-emerald-800','bg-emerald-950','text-emerald-200','border-sky-800','bg-sky-950','text-sky-200');
+  if(kind==='error') el.classList.add('border-red-800','bg-red-950','text-red-200');
+  else if(kind==='ok') el.classList.add('border-emerald-800','bg-emerald-950','text-emerald-200');
+  else el.classList.add('border-sky-800','bg-sky-950','text-sky-200');
+  el.textContent = msg;
+}
+
+function positionToLineCol(text, pos){
+  const before = text.slice(0, Math.max(0, pos));
+  const lines = before.split('\n');
+  return { line: lines.length, col: lines[lines.length-1].length + 1 };
+}
+
+function parseInput(){
+  const raw = $('input').value;
+  if(!raw.trim()) throw new Error('EMPTY');
+  try { return JSON.parse(raw); }
+  catch(err){
+    let extra = '';
+    const m = /position (\d+)/.exec(err.message);
+    if(m){
+      const pos = positionToLineCol(raw, parseInt(m[1],10));
+      extra = ' (line ' + pos.line + ', column ' + pos.col + ')';
+    }
+    throw new Error(err.message + extra);
+  }
+}
+
+function sortDeep(v){
+  if(Array.isArray(v)) return v.map(sortDeep);
+  if(v && typeof v === 'object'){
+    const out = {};
+    Object.keys(v).sort().forEach(k => out[k] = sortDeep(v[k]));
+    return out;
+  }
+  return v;
+}
+
+function indentValue(){
+  const sel = $('indent').value;
+  return sel === 'tab' ? '\t' : parseInt(sel,10);
+}
+
+function report(raw, result){
+  const inBytes = new TextEncoder().encode(raw).length;
+  const outBytes = new TextEncoder().encode(result).length;
+  $('stats').textContent = 'input ' + inBytes.toLocaleString() + ' bytes, output ' + outBytes.toLocaleString() + ' bytes';
+}
+
+function run(mode){
+  const raw = $('input').value;
+  let data;
+  try { data = parseInput(); }
+  catch(err){
+    if(err.message === 'EMPTY'){ showStatus('info','Paste some JSON first, or press "Load example".'); return; }
+    $('outwrap').classList.add('hidden');
+    showStatus('error','Invalid JSON: ' + err.message);
+    return;
+  }
+  if($('sort').checked) data = sortDeep(data);
+  const result = mode === 'minify' ? JSON.stringify(data) : JSON.stringify(data, null, indentValue());
+  $('output').textContent = result;
+  $('outwrap').classList.remove('hidden');
+  report(raw, result);
+  showStatus('ok', mode === 'minify' ? 'Valid JSON, minified.' : 'Valid JSON, formatted.');
+}
+
+$('format').addEventListener('click', () => run('format'));
+$('minify').addEventListener('click', () => run('minify'));
+$('example').addEventListener('click', () => { $('input').value = EXAMPLE; run('format'); });
+$('clear').addEventListener('click', () => { $('input').value = ''; $('outwrap').classList.add('hidden'); $('status').classList.add('hidden'); });
+$('copy').addEventListener('click', (e) => copyText($('output').textContent, e.currentTarget));
+$('share').addEventListener('click', (e) => shareTool(e.currentTarget));
+$('input').addEventListener('keydown', (e) => { if((e.ctrlKey||e.metaKey) && e.key==='Enter') run('format'); });
+$('input').value = EXAMPLE;
+run('format');
+</script>
+</body>
+</html>
