@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stratagem Loadout Builder - save, share and see the codes</title>
+<meta name="description" content="Build a four-slot Helldivers 2 loadout, see each stratagem code as arrows, save sets in your browser and share a loadout link. Runs in your browser.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>tailwind.config={darkMode:"class",theme:{extend:{fontFamily:{sans:["Inter","sans-serif"],mono:["JetBrains Mono","monospace"]}}}}</script>
+<style>
+  input { font-family: "Inter", sans-serif; }
+  .code { font-family: "JetBrains Mono", ui-monospace, monospace; letter-spacing: .18em; }
+  .ad-slot { display: none; }
+</style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-200 antialiased font-sans">
+  <header class="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../" class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 font-mono font-bold text-[11px] tracking-tight shadow-lg shadow-emerald-500/20">R&amp;F</div>
+        <span class="font-bold text-lg tracking-tight text-white group-hover:text-emerald-400 transition-colors">Row &amp; Formula</span>
+      </a>
+      <a href="../" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-emerald-400 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 transition">All tools</a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-3">Loadouts</div>
+    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">Stratagem Loadout Builder</h1>
+    <p class="text-sm text-slate-400 leading-relaxed">
+      Fill four slots, see each code as arrows, save the set in this browser and share a link to it.
+      Names come with the wiki's stratagem list, so typing starts you off with a real name; anything not in that list
+      can still be typed by hand.
+    </p>
+
+    <section class="mt-6 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-medium uppercase tracking-wide text-slate-400">Four slots</h2>
+        <button id="clearAll" class="text-xs text-slate-500 hover:text-slate-300">Clear all</button>
+      </div>
+      <div id="slots" class="space-y-3"></div>
+    </section>
+
+    <div class="mt-5 flex flex-wrap gap-2">
+      <button id="save" class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-500">Save this loadout</button>
+      <button id="share" class="rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-200 hover:border-slate-500">Copy share link</button>
+      <button id="copyText" class="rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-200 hover:border-slate-500">Copy as text</button>
+    </div>
+    <p id="status" class="mt-3 hidden rounded-lg border px-3 py-2 text-sm"></p>
+
+    <section class="mt-8">
+      <h2 class="text-xs font-medium uppercase tracking-wide text-slate-400">Saved loadouts</h2>
+      <p id="noSaved" class="mt-2 text-xs text-slate-500">Nothing saved yet. Saved loadouts stay in this browser.</p>
+      <div id="saved" class="mt-3 grid gap-2 sm:grid-cols-2"></div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="text-xs font-medium uppercase tracking-wide text-slate-400">Codes in this list</h2>
+      <div class="mt-2 overflow-x-auto rounded-2xl border border-slate-800">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-900/70 text-[11px] uppercase tracking-wide text-slate-400">
+            <tr><th class="px-4 py-2.5">Stratagem</th><th class="px-4 py-2.5">Code</th><th class="px-4 py-2.5">Cooldown</th><th class="px-4 py-2.5 text-right">Unlock</th></tr>
+          </thead>
+          <tbody id="catalog" class="divide-y divide-slate-800/60"></tbody>
+        </table>
+      </div>
+      <p class="mt-2 text-[11px] leading-relaxed text-slate-500">
+        Names, codes and cooldowns are read from the Helldivers Wiki stratagem list on 28 Nov 2026 and cover the offensive
+        stratagems and support weapons it renders; sentries, emplacements and a few newer entries are not in the list, so
+        type those in yourself and the slot still works. Cooldowns shown are base cooldowns.
+      </p>
+    </section>
+
+    <!-- AD SLOT (placeholder): paste the ad network tag here once approved.
+         Placement rules: in the page flow, never covering inputs or buttons,
+         no fake download buttons, no auto-redirect popunders on tap. Nothing loads today. -->
+    <div id="ad-slot" data-ad-state="placeholder" class="ad-slot mt-6" aria-hidden="true"></div>
+  </main>
+
+  <footer class="border-t border-slate-800/80 mt-10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row gap-2 justify-between text-xs text-slate-500">
+      <p>Built by Row &amp; Formula. Loadouts are saved in your browser, not on a server.</p>
+      <a href="../" class="text-emerald-400 hover:underline">More free tools &rarr;</a>
+    </div>
+  </footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const ARROW = { U: '↑', D: '↓', L: '←', R: '→' };
+
+const CATALOG = [{"n": "40-K Meltagun", "c": "DLULLD", "cd": "480s", "lv": "N/A"}, {"n": "AC-8 Autocannon", "c": "DLDUUR", "cd": "480s", "lv": "10"}, {"n": "AMW-20 Apex", "c": "DLLUDL", "cd": "480s", "lv": "N/A"}, {"n": "APW-1 Anti-Materiel Rifle", "c": "DLRUD", "cd": "480s", "lv": "1"}, {"n": "ARC-3 Arc Thrower", "c": "DRDULL", "cd": "480s", "lv": "15"}, {"n": "B/FLAM-80 Cremator", "c": "DDRDUU", "cd": "480s", "lv": "N/A"}, {"n": "B/MD C4 Pack", "c": "DRUURU", "cd": "480s", "lv": "N/A"}, {"n": "CQC-1 One True Flag", "c": "DLRRU", "cd": "480s", "lv": "N/A"}, {"n": "CQC-20 Breaching Hammer", "c": "DLRLU", "cd": "480s", "lv": "N/A"}, {"n": "CQC-9 Defoliation Tool", "c": "DLRRD", "cd": "480s", "lv": "N/A"}, {"n": "EAT-17 Expendable Anti-Tank", "c": "DDLUR", "cd": "70s", "lv": "3"}, {"n": "EAT-411 Leveller", "c": "DDLUD", "cd": "140s", "lv": "N/A"}, {"n": "EAT-700 Expendable Napalm", "c": "DDLUL", "cd": "140s", "lv": "N/A"}, {"n": "Eagle 110mm Rocket Pods", "c": "URUL", "cd": "15s", "lv": "10"}, {"n": "Eagle 500kg Bomb", "c": "URDDD", "cd": "15s", "lv": "15"}, {"n": "Eagle Airstrike", "c": "URDR", "cd": "15s", "lv": "1"}, {"n": "Eagle Cluster Bomb", "c": "URDDR", "cd": "15s", "lv": "3"}, {"n": "Eagle Fly By", "c": "UDDUUDDUU", "cd": "Unknown", "lv": "N/A"}, {"n": "Eagle Gas Airstrike", "c": "URLR", "cd": "15s", "lv": "1"}, {"n": "Eagle Napalm Airstrike", "c": "URDU", "cd": "15s", "lv": "5"}, {"n": "Eagle Smoke Strike", "c": "URUD", "cd": "15s", "lv": "8"}, {"n": "Eagle Strafing Run", "c": "URR", "cd": "15s", "lv": "1"}, {"n": "FAF-14 Spear", "c": "DDUDD", "cd": "480s", "lv": "20"}, {"n": "FLAM-40 Flamethrower", "c": "DLUDU", "cd": "480s", "lv": "10"}, {"n": "GL-21 Grenade Launcher", "c": "DLULD", "cd": "480s", "lv": "5"}, {"n": "GL-28 Belt-Fed Grenade Launcher", "c": "DLULUU", "cd": "480s", "lv": "N/A"}, {"n": "GL-52 De-Escalator", "c": "DRULR", "cd": "480s", "lv": "N/A"}, {"n": "GR-8 Recoilless Rifle", "c": "DLRRL", "cd": "480s", "lv": "5"}, {"n": "LAS-44 Nova", "c": "DLRDD", "cd": "480s", "lv": "N/A"}, {"n": "LAS-98 Laser Cannon", "c": "DLDUL", "cd": "480s", "lv": "5"}, {"n": "LAS-99 Quasar Cannon", "c": "DDULR", "cd": "480s", "lv": "18"}, {"n": "M-1000 Maxigun", "c": "DLRDUU", "cd": "480s", "lv": "N/A"}, {"n": "M-105 Stalwart", "c": "DLDUUL", "cd": "480s", "lv": "1"}, {"n": "MG-206 Heavy Machine Gun", "c": "DLUDD", "cd": "480s", "lv": "12"}, {"n": "MG-43 Machine Gun", "c": "DLDUR", "cd": "480s", "lv": "1"}, {"n": "MGX-42 Bullet Storm", "c": "DLDRUL", "cd": "70s", "lv": "N/A"}, {"n": "MLS-4X Commando", "c": "DLUDR", "cd": "120s", "lv": "15"}, {"n": "MS-11 Solo Silo", "c": "DURDD", "cd": "180s", "lv": "N/A"}, {"n": "Orbital 120mm HE Barrage", "c": "RRDLRD", "cd": "180s", "lv": "5"}, {"n": "Orbital 380mm HE Barrage", "c": "RDUULDD", "cd": "240s", "lv": "8"}, {"n": "Orbital Airburst Strike", "c": "RRR", "cd": "90s", "lv": "5"}, {"n": "Orbital Confetti", "c": "RDDUUDDUU", "cd": "80s", "lv": "N/A"}, {"n": "Orbital EMS Strike", "c": "RRLD", "cd": "75s", "lv": "5"}, {"n": "Orbital Gas Strike", "c": "RRDR", "cd": "75s", "lv": "1"}, {"n": "Orbital Gatling Barrage", "c": "RDLUU", "cd": "70s", "lv": "1"}, {"n": "Orbital Laser", "c": "RDURD", "cd": "300s", "lv": "15"}, {"n": "Orbital Napalm Barrage", "c": "RRDLRU", "cd": "240s", "lv": "18"}, {"n": "Orbital Precision Strike", "c": "RRU", "cd": "80s", "lv": "1"}, {"n": "Orbital Railcannon Strike", "c": "RUDDR", "cd": "180s", "lv": "20"}, {"n": "Orbital Smoke Strike", "c": "RRDU", "cd": "75s", "lv": "8"}, {"n": "Orbital Walking Barrage", "c": "RDRDRD", "cd": "240s", "lv": "10"}, {"n": "PLAS-45 Epoch", "c": "DLULR", "cd": "480s", "lv": "N/A"}, {"n": "RL-77 Airburst Rocket Launcher", "c": "DUULR", "cd": "480s", "lv": "15"}, {"n": "RS-422 Railgun", "c": "DRDULR", "cd": "480s", "lv": "20"}, {"n": "S-11 Speargun", "c": "DRDLUR", "cd": "480s", "lv": "N/A"}, {"n": "StA-X3 W.A.S.P. Launcher", "c": "DDUDR", "cd": "480s", "lv": "20"}, {"n": "TX-41 Sterilizer", "c": "DLUDL", "cd": "480s", "lv": "N/A"}];
+
+const byName = new Map(CATALOG.map(x => [x.n.toLowerCase(), x]));
+
+function codeOf(name){
+  const hit = byName.get((name||'').trim().toLowerCase());
+  return hit ? hit.c : '';
+}
+
+function arrows(code){
+  return code ? code.split('').map(ch => ARROW[ch] || '').join(' ') : '';
+}
+
+function showStatus(msg, kind){
+  const el = $('status');
+  el.className = 'mt-3 rounded-lg border px-3 py-2 text-sm ' + (kind === 'error'
+    ? 'border-red-800 bg-red-950 text-red-200'
+    : 'border-emerald-800 bg-emerald-950 text-emerald-200');
+  el.textContent = msg;
+}
+
+let slots = ['', '', '', ''];
+
+function renderSlots(){
+  $('slots').innerHTML = slots.map((v, i) => {
+    const code = codeOf(v);
+    return '<div class="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/60 p-3">'
+      + '<span class="w-6 shrink-0 text-xs text-slate-500">' + (i+1) + '</span>'
+      + '<input list="names" data-i="' + i + '" value="' + v.replace(/"/g,'&quot;') + '" placeholder="Pick or type a stratagem" '
+      + 'class="min-w-0 flex-grow rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none focus:border-emerald-500/60">'
+      + '<span class="code w-32 shrink-0 text-right text-sm text-emerald-400">' + arrows(code) + '</span>'
+      + '</div>';
+  }).join('');
+  document.querySelectorAll('#slots input').forEach(inp => inp.addEventListener('input', e => {
+    slots[+e.target.dataset.i] = e.target.value;
+    const code = codeOf(e.target.value);
+    e.target.parentElement.querySelector('.code').textContent = arrows(code);
+  }));
+}
+
+function loadoutText(){
+  return slots.filter(Boolean).map((n,i) => {
+    const c = codeOf(n);
+    return (i+1) + '. ' + n + (c ? '  ' + arrows(c) : '');
+  }).join('\n');
+}
+
+function encode(){
+  return slots.map(s => encodeURIComponent(s)).join('~');
+}
+
+function readHash(){
+  const h = location.hash.replace(/^#/, '');
+  if(!h) return null;
+  const parts = h.split('~').map(p => { try { return decodeURIComponent(p); } catch(e){ return ''; } });
+  return parts.length === 4 ? parts : null;
+}
+
+function save(){
+  const name = prompt('Name this loadout (for example: bugs, bots, defence)', 'my loadout');
+  if(name === null) return;
+  const list = JSON.parse(localStorage.getItem('rf_loadouts') || '[]');
+  list.unshift({ name: name.trim() || 'loadout', slots: slots.slice(), at: Date.now() });
+  localStorage.setItem('rf_loadouts', JSON.stringify(list.slice(0, 40)));
+  renderSaved();
+  showStatus('Saved in this browser.');
+}
+
+function renderSaved(){
+  const list = JSON.parse(localStorage.getItem('rf_loadouts') || '[]');
+  $('noSaved').classList.toggle('hidden', list.length > 0);
+  $('saved').innerHTML = list.map((l, i) =>
+    '<div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3">'
+    + '<div class="flex items-start justify-between gap-2"><span class="text-sm font-medium text-white">' + l.name + '</span>'
+    + '<button data-del="' + i + '" class="text-xs text-slate-600 hover:text-red-400">delete</button></div>'
+    + '<div class="mt-1 text-xs text-slate-400">' + l.slots.filter(Boolean).map(s => s).join(' &middot; ') + '</div>'
+    + '<button data-load="' + i + '" class="mt-2 text-xs text-emerald-400 hover:underline">load this set</button>'
+    + '</div>').join('');
+  document.querySelectorAll('[data-load]').forEach(b => b.addEventListener('click', () => {
+    slots = list[+b.dataset.load].slots.slice();
+    renderSlots();
+  }));
+  document.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+    list.splice(+b.dataset.del, 1);
+    localStorage.setItem('rf_loadouts', JSON.stringify(list));
+    renderSaved();
+  }));
+}
+
+async function copy(t, btn){
+  try { await navigator.clipboard.writeText(t); } catch(e) {
+    const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+  }
+  const old = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => btn.textContent = old, 1400);
+}
+
+$('catalog').innerHTML = CATALOG.map(x =>
+  '<tr><td class="px-4 py-2.5 text-white">' + x.n + '</td>'
+  + '<td class="code px-4 py-2.5 text-emerald-400">' + arrows(x.c) + '</td>'
+  + '<td class="px-4 py-2.5 font-mono text-xs text-slate-300">' + (x.cd || '-') + '</td>'
+  + '<td class="px-4 py-2.5 text-right font-mono text-xs text-slate-300">' + (x.lv || '-') + '</td></tr>').join('');
+
+const dl = document.createElement('datalist');
+dl.id = 'names';
+dl.innerHTML = CATALOG.map(x => '<option value="' + x.n.replace(/"/g,'&quot;') + '"></option>').join('');
+document.body.appendChild(dl);
+
+const fromHash = readHash();
+if(fromHash) slots = fromHash;
+renderSlots();
+renderSaved();
+
+$('save').addEventListener('click', save);
+$('clearAll').addEventListener('click', () => { slots = ['','','','']; renderSlots(); });
+$('share').addEventListener('click', (e) => {
+  history.replaceState(null, '', '#' + encode());
+  copy(location.origin + location.pathname + '#' + encode(), e.currentTarget);
+  showStatus('Share link copied. Anyone with it sees this exact set.');
+});
+$('copyText').addEventListener('click', (e) => copy(loadoutText(), e.currentTarget));
+</script>
+</body>
+</html>

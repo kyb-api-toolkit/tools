@@ -1,7 +1,14 @@
 {
-  "updated_at": "2026-11-28T18:52:00+02:00",
+  "updated_at": "2026-11-28T19:24:00+02:00",
   "notes": "One entry per live tool. source_thread is the public thread that motivated it (or the seed source for the first tool).",
   "tools": [
+    {
+      "tool_slug": "stratagem-loadout",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/stratagem-loadout/",
+      "source_thread": "https://www.reddit.com/r/Helldivers/comments/1y7lolj/why_cant_arrowhead_just_give_us_loadouts_already/",
+      "source_signal": "r/Helldivers loadout thread, 544 points and 113 comments in 4h; second QOL thread at 496",
+      "created_at": "2026-11-28T19:24:00+02:00"
+    },
     {
       "tool_slug": "quant-vram-calculator",
       "live_url": "https://kyb-api-toolkit.github.io/tools/quant-vram-calculator/",
