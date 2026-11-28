@@ -1,67 +1,176 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Tools - small utilities that run in your browser</title>
-<meta name="description" content="Small free tools that run entirely in your browser: calculators, formatters and checkers. No signup, nothing uploaded.">
-<script src="https://cdn.tailwindcss.com"></script>
-<style>.ad-slot{display:none}</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Row &amp; Formula — Free Browser Micro-Tools &amp; Calculators</title>
+  <meta name="description" content="Fast, free, no-login browser utilities: calculators, gaming tools, AI helpers and text formatters by Row & Formula. Everything runs locally in your browser." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] } } }
+    }
+  </script>
+
+  <!-- [AD_NETWORK_HEAD_SCRIPT] Paste Monetag / Adsterra verification or head tag here -->
 </head>
-<body class="min-h-screen bg-slate-950 text-slate-200 antialiased">
-  <div class="mx-auto max-w-3xl px-4 py-8 sm:py-12">
-    <header>
-      <h1 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">Free Tools</h1>
-      <p class="mt-2 text-sm leading-relaxed text-slate-400">
-        Small utilities for problems that come up in the middle of work. Everything runs in your browser,
-        nothing is uploaded, and there is no signup.
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200 font-sans">
+
+  <header class="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="./" class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 font-mono font-bold text-sm shadow-lg shadow-emerald-500/20">
+          R&amp;F
+        </div>
+        <span class="font-bold text-lg tracking-tight text-white group-hover:text-emerald-400 transition-colors">
+          Row &amp; Formula
+        </span>
+      </a>
+      <div class="flex items-center gap-3">
+        <span id="tool-count-badge" class="text-xs font-mono px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-emerald-400">
+          Loading tools...
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <div class="max-w-2xl mb-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-3">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        100% Free &bull; Instant Browser Execution &bull; No Sign-Up
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-2">
+        Fast Micro-Tools &amp; Calculators
+      </h1>
+      <p class="text-slate-400 text-sm sm:text-base">
+        Lightweight utilities built for speed. Everything runs locally in your browser.
       </p>
-    </header>
+    </div>
 
-    <main class="mt-8 grid gap-3 sm:grid-cols-2">
-      <a href="./attempt-odds/" class="block rounded-xl border border-slate-800 bg-slate-900/60 p-5 transition hover:border-sky-600 hover:bg-slate-900">
-        <div class="flex items-start justify-between gap-3">
-          <h2 class="text-base font-semibold text-slate-100">Attempt Odds Calculator</h2>
-          <span class="shrink-0 rounded-full border border-slate-700 px-2 py-0.5 text-[11px] uppercase tracking-wide text-slate-400">odds</span>
-        </div>
-        <p class="mt-2 text-sm leading-relaxed text-slate-400">Chance per attempt plus how many tries you can afford: real odds of a hit, expected tries, cost to 90%.</p>
-      </a>
-      <a href="./cut-list/" class="block rounded-xl border border-slate-800 bg-slate-900/60 p-5 transition hover:border-sky-600 hover:bg-slate-900">
-        <div class="flex items-start justify-between gap-3">
-          <h2 class="text-base font-semibold text-slate-100">Cut List Calculator</h2>
-          <span class="shrink-0 rounded-full border border-slate-700 px-2 py-0.5 text-[11px] uppercase tracking-wide text-slate-400">build</span>
-        </div>
-        <p class="mt-2 text-sm leading-relaxed text-slate-400">Outside size in, board cut list out: piece count, lengths and how much board to buy.</p>
-      </a>
-      <a href="./fortnite-points/" class="block rounded-xl border border-slate-800 bg-slate-900/60 p-5 transition hover:border-sky-600 hover:bg-slate-900">
-        <div class="flex items-start justify-between gap-3">
-          <h2 class="text-base font-semibold text-slate-100">Tournament Points Calculator</h2>
-          <span class="shrink-0 rounded-full border border-slate-700 px-2 py-0.5 text-[11px] uppercase tracking-wide text-slate-400">scoring</span>
-        </div>
-        <p class="mt-2 text-sm leading-relaxed text-slate-400">Add each game's placement and eliminations, set your own points table, get the running total.</p>
-      </a>
-      <a href="./token-cost/" class="block rounded-xl border border-slate-800 bg-slate-900/60 p-5 transition hover:border-sky-600 hover:bg-slate-900">
-        <div class="flex items-start justify-between gap-3">
-          <h2 class="text-base font-semibold text-slate-100">Token and Cost Estimator</h2>
-          <span class="shrink-0 rounded-full border border-slate-700 px-2 py-0.5 text-[11px] uppercase tracking-wide text-slate-400">ai</span>
-        </div>
-        <p class="mt-2 text-sm leading-relaxed text-slate-400">Paste text for a rough token count, share of a context window, and batch cost at your own price.</p>
-      </a>
-      <a href="./json-formatter/" class="block rounded-xl border border-slate-800 bg-slate-900/60 p-5 transition hover:border-sky-600 hover:bg-slate-900">
-        <div class="flex items-start justify-between gap-3">
-          <h2 class="text-base font-semibold text-slate-100">JSON Formatter and Validator</h2>
-          <span class="shrink-0 rounded-full border border-slate-700 px-2 py-0.5 text-[11px] uppercase tracking-wide text-slate-400">text</span>
-        </div>
-        <p class="mt-2 text-sm leading-relaxed text-slate-400">Paste messy JSON, get it formatted, minified, or told exactly where the syntax breaks.</p>
-      </a>
-    </main>
+    <div class="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center mb-8">
+      <div class="relative flex-grow max-w-md">
+        <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/>
+        </svg>
+        <input id="search" type="search" placeholder="Search tools, e.g. odds, cut list, JSON"
+          class="w-full pl-10 pr-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/30" />
+      </div>
+      <div id="filters" class="flex flex-wrap gap-2"></div>
+    </div>
 
-    <footer class="mt-10 border-t border-slate-800 pt-5 text-xs leading-relaxed text-slate-500">
-      <p>Built by Row &amp; Formula. Tools are plain HTML and JavaScript: your input never leaves the page.</p>
-      <p class="mt-2">Some pages carry ads, which is how the free tools stay free.</p>
-    </footer>
-    <!-- AD SLOT (placeholder): paste the ad network tag here once approved. Nothing loads today. -->
-    <div id="ad-slot" data-ad-state="placeholder" class="ad-slot mt-6" aria-hidden="true"></div>
-  </div>
+    <div id="grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    <p id="empty" class="hidden text-sm text-slate-500 py-10 text-center">No tool matches that search yet.</p>
+
+    <!-- [AD_NETWORK_INLINE_SLOT] Placeholder: paste the in-page ad unit here once a network approves the site.
+         Rules: inside the flow, never covering inputs or buttons, no fake download buttons, no auto-redirect popunders. -->
+    <div id="ad-slot" data-ad-state="placeholder" class="hidden mt-8" aria-hidden="true"></div>
+  </main>
+
+  <footer class="border-t border-slate-800/80 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row gap-3 justify-between text-xs text-slate-500">
+      <p>Built by Row &amp; Formula. Tools are plain HTML and JavaScript: what you type never leaves the page.</p>
+      <p>Some pages carry ads, which is how the tools stay free.</p>
+    </div>
+  </footer>
+
+<script>
+  const TOOLS = [
+    {
+      slug: "attempt-odds",
+      title: "Attempt Odds Calculator",
+      category: "Gaming",
+      desc: "Chance per attempt and how many tries you can afford: odds of a hit, expected tries, and the tries it takes to reach 90%.",
+      keywords: "odds probability chance rolls corruption drops expected tries"
+    },
+    {
+      slug: "cut-list",
+      title: "Cut List Calculator",
+      category: "Build",
+      desc: "Give the outside size and board thickness, get the pieces to cut, total board length and surface area.",
+      keywords: "woodwork shelf workbench board feet dimensions saw timber diy"
+    },
+    {
+      slug: "fortnite-points",
+      title: "Tournament Points Calculator",
+      category: "Gaming",
+      desc: "Placement and eliminations per game with your own points table, plus average placement and running total.",
+      keywords: "fortnite fncs scrim scoring placement elims leaderboard"
+    },
+    {
+      slug: "token-cost",
+      title: "Token and Cost Estimator",
+      category: "AI",
+      desc: "Paste text for a rough token count, how much of a context window it fills, and what a batch of calls costs at your own price.",
+      keywords: "llm tokens context window price cost chatgpt claude estimate"
+    },
+    {
+      slug: "json-formatter",
+      title: "JSON Formatter and Validator",
+      category: "Text",
+      desc: "Format, minify or sort JSON, and see the exact line and column where the syntax breaks.",
+      keywords: "json format minify validate pretty print syntax error api"
+    }
+  ];
+
+  const state = { q: "", cat: "All" };
+  const grid = document.getElementById("grid");
+  const filters = document.getElementById("filters");
+  const empty = document.getElementById("empty");
+
+  const categories = ["All", ...Array.from(new Set(TOOLS.map(t => t.category)))];
+
+  filters.innerHTML = categories.map(c => {
+    const active = c === "All";
+    return '<button data-cat="' + c + '" class="cat px-3 py-1.5 rounded-lg text-xs font-medium border transition ' +
+      (active ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700') +
+      '">' + c + '</button>';
+  }).join("");
+
+  document.getElementById("tool-count-badge").textContent = TOOLS.length + " tools live";
+
+  function card(t) {
+    return '<a href="./' + t.slug + '/" class="group block rounded-xl border border-slate-800 bg-slate-900/60 p-5 hover:border-emerald-500/50 hover:bg-slate-900 transition">' +
+      '<div class="flex items-start justify-between gap-3">' +
+        '<h2 class="text-base font-semibold text-white group-hover:text-emerald-300 transition-colors">' + t.title + '</h2>' +
+        '<span class="shrink-0 rounded-full border border-slate-700 px-2 py-0.5 text-[10px] uppercase tracking-wide text-slate-400">' + t.category + '</span>' +
+      '</div>' +
+      '<p class="mt-2 text-sm leading-relaxed text-slate-400">' + t.desc + '</p>' +
+      '<span class="mt-3 inline-flex items-center gap-1 text-xs font-medium text-emerald-400">Open tool <span aria-hidden="true">&rarr;</span></span>' +
+    '</a>';
+  }
+
+  function render() {
+    const q = state.q.trim().toLowerCase();
+    const list = TOOLS.filter(t => {
+      const inCat = state.cat === "All" || t.category === state.cat;
+      const hay = (t.title + " " + t.desc + " " + t.category + " " + t.keywords).toLowerCase();
+      return inCat && (!q || hay.includes(q));
+    });
+    grid.innerHTML = list.map(card).join("");
+    empty.classList.toggle("hidden", list.length > 0);
+    document.querySelectorAll(".cat").forEach(b => {
+      const on = b.dataset.cat === state.cat;
+      b.className = "cat px-3 py-1.5 rounded-lg text-xs font-medium border transition " +
+        (on ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-300" : "bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700");
+    });
+  }
+
+  document.getElementById("search").addEventListener("input", e => { state.q = e.target.value; render(); });
+  filters.addEventListener("click", e => {
+    const b = e.target.closest(".cat");
+    if (!b) return;
+    state.cat = b.dataset.cat;
+    render();
+  });
+  render();
+</script>
 </body>
 </html>

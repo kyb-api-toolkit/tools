@@ -6,14 +6,18 @@
 <title>Attempt Odds Calculator - chance of a hit in N tries</title>
 <meta name="description" content="Enter a chance per attempt and how many tries you can afford: see the odds of at least one success, the expected number of tries and the cost of getting to 90%.">
 <script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>tailwind.config={darkMode:"class",theme:{extend:{fontFamily:{sans:["Inter","sans-serif"],mono:["JetBrains Mono","monospace"]}}}}</script>
 <style>
-  input, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  input, pre { font-family: "JetBrains Mono", ui-monospace, monospace; }
   .ad-slot { display: none; }
 </style>
 </head>
-<body class="min-h-screen bg-slate-950 text-slate-200 antialiased">
+<body class="min-h-screen bg-slate-950 text-slate-200 antialiased font-sans">
   <div class="mx-auto max-w-3xl px-4 py-6 sm:py-10">
-    <nav class="text-xs text-slate-500"><a href="../" class="hover:text-sky-400">&larr; All tools</a></nav>
+    <nav class="text-xs text-slate-500"><a href="../" class="hover:text-emerald-400">&larr; Row &amp; Formula tools</a></nav>
     <h1 class="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl">Attempt Odds Calculator</h1>
     <p class="mt-2 text-sm leading-relaxed text-slate-400">
       Any repeated attempt with a fixed chance: corruptions, rolls, drops, retries. Put in the chance per try and how many
@@ -32,7 +36,7 @@
       </label>
     </section>
 
-    <section class="mt-5 rounded-xl border border-sky-900 bg-sky-950/40 p-4">
+    <section class="mt-5 rounded-xl border border-emerald-900 bg-emerald-950/40 p-4">
       <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <div><div class="text-[11px] uppercase tracking-wide text-slate-400">At least one hit</div><div id="odds" class="text-2xl font-bold text-white">-</div></div>
         <div><div class="text-[11px] uppercase tracking-wide text-slate-400">Expected tries</div><div id="exp" class="text-2xl font-bold text-white">-</div></div>
@@ -60,7 +64,7 @@
     <div id="ad-slot" data-ad-state="placeholder" class="ad-slot mt-6" aria-hidden="true"></div>
 
     <footer class="mt-10 border-t border-slate-800 pt-4 text-xs text-slate-500">
-      <a href="../" class="hover:text-sky-400">More free tools</a> &middot; Built by Row &amp; Formula
+      <a href="../" class="hover:text-emerald-400">Row &amp; Formula tools</a> &middot; free, runs in your browser
     </footer>
   </div>
 

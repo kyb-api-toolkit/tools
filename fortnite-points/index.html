@@ -6,14 +6,18 @@
 <title>Tournament Points Calculator - placement and elims scoring</title>
 <meta name="description" content="Add your games and your scoring rules to get total points, average placement and eliminations. Runs in your browser.">
 <script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>tailwind.config={darkMode:"class",theme:{extend:{fontFamily:{sans:["Inter","sans-serif"],mono:["JetBrains Mono","monospace"]}}}}</script>
 <style>
-  input, select, textarea, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  input, select, textarea, pre { font-family: "JetBrains Mono", ui-monospace, monospace; }
   .ad-slot { display: none; }
 </style>
 </head>
-<body class="min-h-screen bg-slate-950 text-slate-200 antialiased">
+<body class="min-h-screen bg-slate-950 text-slate-200 antialiased font-sans">
   <div class="mx-auto max-w-3xl px-4 py-6 sm:py-10">
-    <nav class="text-xs text-slate-500"><a href="../" class="hover:text-sky-400">&larr; All tools</a></nav>
+    <nav class="text-xs text-slate-500"><a href="../" class="hover:text-emerald-400">&larr; Row &amp; Formula tools</a></nav>
     <h1 class="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl">Tournament Points Calculator</h1>
     <p class="mt-2 text-sm leading-relaxed text-slate-400">Enter each game's placement and eliminations, set the scoring your tournament uses, and get the running total. Useful for scrims and custom events where the points table is not the one on the broadcast.</p>
 
@@ -44,7 +48,7 @@
       <div id="games" class="mt-2 space-y-2"></div>
     </section>
 
-    <section class="mt-5 rounded-xl border border-sky-900 bg-sky-950/40 p-4">
+    <section class="mt-5 rounded-xl border border-emerald-900 bg-emerald-950/40 p-4">
       <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div><div class="text-[11px] uppercase tracking-wide text-slate-400">Total points</div><div id="total" class="text-2xl font-bold text-white">0</div></div>
         <div><div class="text-[11px] uppercase tracking-wide text-slate-400">Games</div><div id="nGames" class="text-2xl font-bold text-white">0</div></div>
@@ -67,7 +71,7 @@
          no fake download buttons, no auto-redirect popunders on tap. Nothing loads today. -->
     <div id="ad-slot" data-ad-state="placeholder" class="ad-slot mt-6" aria-hidden="true"></div>
     <footer class="mt-10 border-t border-slate-800 pt-4 text-xs text-slate-500">
-      <a href="../" class="hover:text-sky-400">More free tools</a> &middot; Built by Row &amp; Formula
+      <a href="../" class="hover:text-emerald-400">Row &amp; Formula tools</a> &middot; free, runs in your browser
     </footer>
   </div>
 
