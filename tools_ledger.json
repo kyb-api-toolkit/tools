@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T00:40:00+02:00",
+  "updated_at": "2026-12-02T00:50:00+02:00",
   "notes": "One entry per live tool. source_thread is the public thread that motivated it (or the seed source for the first tool).",
   "tools": [
     {
@@ -93,6 +93,18 @@
       "live_url": "https://kyb-api-toolkit.github.io/tools/airbnb-guest-message-templates/",
       "kind": "SEO landing page, Airbnb Host Kit funnel (free welcome book PDF + Getly buy link, URL pending)",
       "created_at": "2026-12-02T00:40:00+02:00"
+    },
+    {
+      "slug": "gaestemappe-vorlage-ferienwohnung",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/gaestemappe-vorlage-ferienwohnung/",
+      "kind": "localized SEO landing page (de), Airbnb Host Kit funnel (Getly URL pending)",
+      "created_at": "2026-12-02T00:50:00+02:00"
+    },
+    {
+      "slug": "airbnb-house-rules-template-jp",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/airbnb-house-rules-template-jp/",
+      "kind": "localized SEO landing page (ja), Airbnb Host Kit funnel (Getly URL pending)",
+      "created_at": "2026-12-02T00:50:00+02:00"
     }
   ]
 }
