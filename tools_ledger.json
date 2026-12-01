@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T00:35:00+02:00",
+  "updated_at": "2026-12-02T00:40:00+02:00",
   "notes": "One entry per live tool. source_thread is the public thread that motivated it (or the seed source for the first tool).",
   "tools": [
     {
@@ -73,6 +73,26 @@
       "kind": "question-style SEO page",
       "linked_tool": "json-formatter",
       "created_at": "2026-12-02T00:35:00+02:00"
+    }
+  ],
+  "landing_pages": [
+    {
+      "slug": "airbnb-welcome-book-template",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/airbnb-welcome-book-template/",
+      "kind": "SEO landing page, Airbnb Host Kit funnel (free welcome book PDF + Getly buy link, URL pending)",
+      "created_at": "2026-12-02T00:40:00+02:00"
+    },
+    {
+      "slug": "house-manual-template-vacation-rental",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/house-manual-template-vacation-rental/",
+      "kind": "SEO landing page, Airbnb Host Kit funnel (free welcome book PDF + Getly buy link, URL pending)",
+      "created_at": "2026-12-02T00:40:00+02:00"
+    },
+    {
+      "slug": "airbnb-guest-message-templates",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/airbnb-guest-message-templates/",
+      "kind": "SEO landing page, Airbnb Host Kit funnel (free welcome book PDF + Getly buy link, URL pending)",
+      "created_at": "2026-12-02T00:40:00+02:00"
     }
   ]
 }
