@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T19:24:00+02:00",
+  "updated_at": "2026-12-02T00:35:00+02:00",
   "notes": "One entry per live tool. source_thread is the public thread that motivated it (or the seed source for the first tool).",
   "tools": [
     {
@@ -50,6 +50,29 @@
       "source_thread": "https://news.ycombinator.com/item?id=50676672",
       "source_signal": "seed tool to bring the hub up; not tied to one request thread",
       "created_at": "2026-11-28T18:30:00+02:00"
+    }
+  ],
+  "guides": [
+    {
+      "slug": "estimate-llm-api-cost",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/q/estimate-llm-api-cost/",
+      "kind": "question-style SEO page",
+      "linked_tool": "ai-token-cost-calculator",
+      "created_at": "2026-12-02T00:35:00+02:00"
+    },
+    {
+      "slug": "vram-7b-quantized",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/q/vram-7b-quantized/",
+      "kind": "question-style SEO page",
+      "linked_tool": "quant-vram-calculator",
+      "created_at": "2026-12-02T00:35:00+02:00"
+    },
+    {
+      "slug": "json-unexpected-token",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/q/json-unexpected-token/",
+      "kind": "question-style SEO page",
+      "linked_tool": "json-formatter",
+      "created_at": "2026-12-02T00:35:00+02:00"
     }
   ]
 }

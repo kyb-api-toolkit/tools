@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to estimate LLM API cost before you send the prompt - Row &amp; Formula</title>
+<meta name="description" content="The two-line formula for LLM API cost, a token estimate you can do in your head, and a worked example. Links to a calculator with current provider prices.">
+  <link rel="canonical" href="https://kyb-api-toolkit.github.io/tools/q/estimate-llm-api-cost//">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Row &amp; Formula">
+  <meta property="og:title" content="How to estimate LLM API cost before you send the prompt">
+  <meta property="og:description" content="The two-line formula for LLM API cost, a token estimate you can do in your head, and a worked example. Links to a calculator with current provider prices.">
+  <meta property="og:url" content="https://kyb-api-toolkit.github.io/tools/q/estimate-llm-api-cost//">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to estimate LLM API cost before you send the prompt">
+  <meta name="twitter:description" content="The two-line formula for LLM API cost, a token estimate you can do in your head, and a worked example. Links to a calculator with current provider prices.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you estimate LLM API cost before you send the prompt?", "acceptedAnswer": {"@type": "Answer", "text": "Cost = (input tokens x input price) + (output tokens x output price), with prices quoted per 1M tokens. Estimate tokens at about 4 characters per token for English text, then run the formula."}}]}</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>tailwind.config={darkMode:"class",theme:{extend:{fontFamily:{sans:["Inter","sans-serif"],mono:["JetBrains Mono","monospace"]}}}}</script>
+<style>
+  pre { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.9em; }
+</style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-200 antialiased font-sans">
+  <div class="mx-auto max-w-3xl px-4 py-6 sm:py-10">
+    <nav class="text-xs text-slate-500"><a href="../../" class="hover:text-emerald-400">&larr; Row &amp; Formula tools</a></nav>
+    <h1 class="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl">How do you estimate LLM API cost before you send the prompt?</h1>
+    <p class="mt-2 text-sm leading-relaxed text-slate-400">Cost = (input tokens x input price) + (output tokens x output price), with prices quoted per 1M tokens. Estimate tokens at about 4 characters per token for English text, then run the formula.</p>
+
+    <h2 class="mt-6 text-base font-semibold text-white">The formula</h2>
+    <pre class="mt-2 rounded-xl border border-slate-800 bg-slate-900 p-3 text-[13px] leading-relaxed text-slate-100 overflow-x-auto">cost = input_tokens  x input_price_per_1M  / 1,000,000
+     + output_tokens x output_price_per_1M / 1,000,000</pre>
+    <p class="mt-3 text-sm leading-relaxed text-slate-400">Input and output are priced separately, and output is usually the expensive half. Providers quote prices per 1M tokens, so divide by a million.</p>
+
+    <h2 class="mt-6 text-base font-semibold text-white">Estimating tokens in your head</h2>
+    <p class="mt-2 text-sm leading-relaxed text-slate-400">For English text, one token is about 4 characters, or roughly three quarters of a word. Code and non-English text tokenize worse, so pad the estimate. Our calculator uses <code class="text-slate-200">(chars/4 + words x 1.3) / 2</code>, which lands close to the common tokenizers for mixed text. It is an estimate, not the provider's tokenizer.</p>
+
+    <h2 class="mt-6 text-base font-semibold text-white">Worked example</h2>
+    <p class="mt-2 text-sm leading-relaxed text-slate-400">Say a model charges $1 per 1M input tokens and $4 per 1M output tokens (example rates, not a real model). A call with 2,000 input tokens and 500 output tokens costs:</p>
+    <pre class="mt-2 rounded-xl border border-slate-800 bg-slate-900 p-3 text-[13px] leading-relaxed text-slate-100 overflow-x-auto">2000 x 1 / 1e6  = $0.002
+ 500 x 4 / 1e6  = $0.002
+total per call   = $0.004  (about 250 calls per $1)</pre>
+    <p class="mt-3 text-sm leading-relaxed text-slate-400">Providers change prices without notice, so check current rates before you budget. The calculator below keeps a checked-date table for GPT, Claude, Gemini and DeepSeek models.</p>
+
+    <section class="mt-8 rounded-2xl border border-emerald-900/60 bg-emerald-950/30 p-4">
+      <p class="text-sm text-slate-300">Do the math with your own numbers:</p>
+      <a href="../../ai-token-cost-calculator//" class="mt-1 inline-block text-base font-semibold text-emerald-400 hover:underline">LLM Token & API Cost Calculator &rarr;</a>
+      <p class="mt-1 text-xs text-slate-500">Free, runs in your browser. Nothing you type is sent anywhere.</p>
+    </section>
+
+    <!-- Adsterra Banner 300x250, code exactly as issued -->
+    <div id="ad-slot" data-ad-state="live" class="mt-8 flex flex-col items-center">
+      <p class="mb-2 text-[10px] uppercase tracking-wide text-slate-500">Advertisement</p>
+      <script>
+        atOptions = {
+          'key' : 'c58f2eb2fdccfbf114d92142ae556f4d',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/c58f2eb2fdccfbf114d92142ae556f4d"></script>
+    </div>
+    <nav data-related class="mt-8 text-sm text-slate-400" aria-label="Related"><p class="mb-2 text-xs uppercase tracking-wide text-slate-500">Related</p><div class="flex flex-wrap gap-x-4 gap-y-1"><a class="text-emerald-400 hover:underline" href="../../ai-token-cost-calculator//">LLM Token & API Cost Calculator</a><a class="text-emerald-400 hover:underline" href="../vram-7b-quantized//">How much VRAM does a 7B quantized model need?</a><a class="text-emerald-400 hover:underline" href="../json-unexpected-token//">How to find the line where a JSON file breaks</a><a class="text-emerald-400 hover:underline" href="../../">All tools</a></div></nav>
+        <footer class="mt-10 border-t border-slate-800 pt-4 text-xs text-slate-500">
+      <a href="../../" class="hover:text-emerald-400">Row &amp; Formula tools</a> &middot; free, runs in your browser
+    </footer>
+  </div>
+
+<script data-goatcounter="https://rowandformula.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
