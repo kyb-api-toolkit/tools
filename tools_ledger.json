@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T03:35:00+02:00",
+  "updated_at": "2026-12-02T06:35:00+02:00",
   "notes": "One entry per live tool. source_thread is the public thread that motivated it (or the seed source for the first tool).",
   "tools": [
     {
@@ -86,6 +86,13 @@
       "title": "How to make a QR code menu for a restaurant, free",
       "live_url": "https://kyb-api-toolkit.github.io/tools/q/qr-menu-for-restaurant/",
       "related_tool": "qr-menu",
+      "added": "2026-12-02"
+    },
+    {
+      "slug": "bookshelf-board-lengths",
+      "title": "How to work out board lengths for a bookshelf",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/q/bookshelf-board-lengths/",
+      "related_tool": "cut-list",
       "added": "2026-12-02"
     }
   ],

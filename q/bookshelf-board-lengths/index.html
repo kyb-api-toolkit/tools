@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to work out board lengths for a bookshelf - Row &amp; Formula</title>
+<meta name="description" content="How to turn the outside size of a bookshelf into a cut list: which boards run full height, how board thickness changes shelf length, and how much board to buy.">
+  <link rel="canonical" href="https://kyb-api-toolkit.github.io/tools/q/bookshelf-board-lengths//">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Row &amp; Formula">
+  <meta property="og:title" content="How to work out board lengths for a bookshelf">
+  <meta property="og:description" content="How to turn the outside size of a bookshelf into a cut list: which boards run full height, how board thickness changes shelf length, and how much board to buy.">
+  <meta property="og:url" content="https://kyb-api-toolkit.github.io/tools/q/bookshelf-board-lengths//">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to work out board lengths for a bookshelf">
+  <meta name="twitter:description" content="How to turn the outside size of a bookshelf into a cut list: which boards run full height, how board thickness changes shelf length, and how much board to buy.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I work out the board lengths for a bookshelf?", "acceptedAnswer": {"@type": "Answer", "text": "With butt joints, the two side boards run the full height. Each shelf sits between them, so shelf length equals the outside width minus twice the board thickness. Top and bottom boards follow the same rule as shelves. Add up the pieces, then add saw kerf and a margin before buying."}}]}</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>tailwind.config={darkMode:"class",theme:{extend:{fontFamily:{sans:["Inter","sans-serif"],mono:["JetBrains Mono","monospace"]}}}}</script>
+<style>
+  pre { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.9em; }
+</style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-200 antialiased font-sans">
+  <div class="mx-auto max-w-3xl px-4 py-6 sm:py-10">
+    <nav class="text-xs text-slate-500"><a href="../../" class="hover:text-emerald-400">&larr; Row &amp; Formula tools</a></nav>
+    <h1 class="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl">How do I work out the board lengths for a bookshelf?</h1>
+    <p class="mt-2 text-sm leading-relaxed text-slate-400">With butt joints, the two sides run the full height. Every horizontal board sits between them, so its length is the outside width minus twice the board thickness. The board thickness is the number most first-timers forget.</p>
+
+    <h2 class="mt-6 text-base font-semibold text-white">The rule, with numbers</h2>
+    <p class="mt-2 text-sm leading-relaxed text-slate-400">Say the bookcase is 800 mm wide, 1800 mm high, and the board is 18 mm thick:</p>
+    <pre class="mt-2 rounded-xl border border-slate-800 bg-slate-900 p-3 text-[13px] leading-relaxed text-slate-100 overflow-x-auto">Sides:        2 x 1800 mm        (full height)
+Shelves:      n x (800 - 2*18)   = n x 764 mm
+Top + bottom: 2 x 764 mm         (same as shelves)</pre>
+    <p class="mt-3 text-sm leading-relaxed text-slate-400">If the top board should sit <em>on</em> the sides instead of between them, flip it: the top runs the full 800 mm and the sides drop to 1800 minus one thickness. Pick one style and stay consistent.</p>
+
+    <h2 class="mt-6 text-base font-semibold text-white">How much board to buy</h2>
+    <p class="mt-2 text-sm leading-relaxed text-slate-400">Add the lengths, then allow for the saw. A circular saw kerf removes about 3 mm per cut, and you want a margin for the one cut that goes wrong. Ten percent extra is a common allowance; more if the sheet goods come in awkward sizes.</p>
+
+    <h2 class="mt-6 text-base font-semibold text-white">Skip the arithmetic</h2>
+    <p class="mt-2 text-sm leading-relaxed text-slate-400">The calculator below takes the outside size, board thickness and number of shelves, and returns the full piece list plus total board length. It assumes butt joints and says so on the page.</p>
+
+    <section class="mt-8 rounded-2xl border border-emerald-900/60 bg-emerald-950/30 p-4">
+      <p class="text-sm text-slate-300">Get your cut list:</p>
+      <a href="../../cut-list//" class="mt-1 inline-block text-base font-semibold text-emerald-400 hover:underline">Cut List Calculator &rarr;</a>
+      <p class="mt-1 text-xs text-slate-500">Free, runs in your browser. Millimetres, centimetres or inches.</p>
+    </section>
+
+    <!-- Adsterra Banner 300x250, code exactly as issued -->
+    <div id="ad-slot" data-ad-state="live" class="mt-8 flex flex-col items-center">
+      <p class="mb-2 text-[10px] uppercase tracking-wide text-slate-500">Advertisement</p>
+      <script>
+        atOptions = {
+          'key' : 'c58f2eb2fdccfbf114d92142ae556f4d',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/c58f2eb2fdccfbf114d92142ae556f4d"></script>
+    </div>
+    <nav data-related class="mt-8 text-sm text-slate-400" aria-label="Related"><p class="mb-2 text-xs uppercase tracking-wide text-slate-500">Related</p><div class="flex flex-wrap gap-x-4 gap-y-1"><a class="text-emerald-400 hover:underline" href="../../cut-list//">Cut List Calculator</a><a class="text-emerald-400 hover:underline" href="../qr-menu-for-restaurant//">How to make a QR code menu for a restaurant, free</a><a class="text-emerald-400 hover:underline" href="../../json-formatter//">JSON Formatter and Validator</a><a class="text-emerald-400 hover:underline" href="../../">All tools</a></div></nav>
+        <footer class="mt-10 border-t border-slate-800 pt-4 text-xs text-slate-500">
+      <a href="../../" class="hover:text-emerald-400">Row &amp; Formula tools</a> &middot; free, runs in your browser
+    </footer>
+  </div>
+
+<script data-goatcounter="https://rowandformula.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
