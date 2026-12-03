@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe from Text - write a few lines, get a wireframe (SVG / PNG) - Row &amp; Formula</title>
+<meta name="description" content="A markup language for wireframes: type rows, columns, buttons, inputs and boxes as indented lines, watch the wireframe render live, export as SVG or PNG. Free, no signup, runs in your browser.">
+  <link rel="canonical" href="https://kyb-api-toolkit.github.io/tools/wireframe-from-text/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Row &amp; Formula">
+  <meta property="og:title" content="Wireframe from Text - write a few lines, get a wireframe (SVG / PNG)">
+  <meta property="og:description" content="A markup language for wireframes: type rows, columns, buttons, inputs and boxes as indented lines, watch the wireframe render live, export as SVG or PNG. Free, no signup, runs in your browser.">
+  <meta property="og:url" content="https://kyb-api-toolkit.github.io/tools/wireframe-from-text/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Wireframe from Text - write a few lines, get a wireframe (SVG / PNG)">
+  <meta name="twitter:description" content="A markup language for wireframes: type rows, columns, buttons, inputs and boxes as indented lines, watch the wireframe render live, export as SVG or PNG. Free, no signup, runs in your browser.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Wireframe from Text", "url": "https://kyb-api-toolkit.github.io/tools/wireframe-from-text/", "description": "A markup language for wireframes: indented lines describe rows, columns and elements; the wireframe renders live and exports as SVG or PNG. Runs in the browser.", "publisher": {"@type": "Organization", "name": "Row & Formula"}, "applicationCategory": "DesignApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>tailwind.config={darkMode:"class",theme:{extend:{fontFamily:{sans:["Inter","sans-serif"],mono:["JetBrains Mono","monospace"]}}}}</script>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-200 antialiased font-sans">
+  <div class="mx-auto max-w-5xl px-4 py-6 sm:py-10">
+    <nav class="text-xs text-slate-500"><a href="../" class="hover:text-emerald-400">&larr; Row &amp; Formula tools</a></nav>
+    <h1 class="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl">Wireframe from text</h1>
+    <p class="mt-2 text-sm leading-relaxed text-slate-400">A tiny markup language for wireframes, the way Mermaid is a markup language for diagrams. Type indented lines on the left, the wireframe renders on the right, export it as SVG or PNG. No account, nothing uploaded.</p>
+
+    <div class="mt-6 grid gap-4 lg:grid-cols-2">
+      <section class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+        <label class="text-xs uppercase tracking-wide text-slate-500" for="src">Markup</label>
+        <textarea id="src" rows="20" spellcheck="false" class="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-[13px] leading-relaxed text-slate-100 focus:border-emerald-500 focus:outline-none">screen 760x560 Sign in
+heading "Welcome back"
+input "Email"
+input "Password"
+button "Log in" primary
+row
+  button "Continue with Google"
+  button "Continue with GitHub"
+divider
+row
+  link "Forgot password?"
+  link "Create an account"</textarea>
+        <p id="err" class="mt-2 text-sm text-amber-400"></p>
+        <details class="mt-3 text-sm text-slate-400">
+          <summary class="cursor-pointer text-slate-300">Markup reference</summary>
+          <pre class="mt-2 rounded-xl border border-slate-800 bg-slate-950 p-3 text-[12px] leading-relaxed text-slate-300 overflow-x-auto">screen 760x560 My page    size and title (first line, optional)
+heading "Big text"        page or section heading
+text "A line of text"     small gray text
+input "Placeholder"       text field
+button "Label"            outlined button
+button "Label" primary    filled button
+link "Label"              underlined link
+checkbox "Label"          checkbox with label
+select "Label"            dropdown
+image "Alt text"          image placeholder
+box "Label"               flexible content area
+divider                   horizontal line
+row / col                 layout: indent children by 2 spaces</pre>
+        </details>
+      </section>
+      <section class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+        <div class="flex items-center justify-between">
+          <span class="text-xs uppercase tracking-wide text-slate-500">Wireframe</span>
+          <span class="flex gap-2">
+            <button id="dlsvg" class="rounded-lg border border-emerald-700 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:border-emerald-500">Download SVG</button>
+            <button id="dlpng" class="rounded-lg border border-emerald-700 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:border-emerald-500">Download PNG</button>
+          </span>
+        </div>
+        <div id="stage" class="mt-2 overflow-auto rounded-xl border border-slate-800 bg-slate-950 p-3"></div>
+      </section>
+    </div>
+
+    <h2 class="mt-8 text-base font-semibold text-white">Why text instead of dragging boxes</h2>
+    <p class="mt-2 text-sm leading-relaxed text-slate-400">Dragging rectangles in a design tool is fine for one screen. It stops being fine when you want the wireframe in a pull request, a wiki page or a commit diff. Text diffs cleanly, reviews well and takes seconds to change: swap two lines and the layout updates. This tool keeps the language deliberately small, about a dozen words, so a sketch takes minutes to write.</p>
+
+    <h2 class="mt-6 text-base font-semibold text-white">What it is not</h2>
+    <p class="mt-2 text-sm leading-relaxed text-slate-400">It is not a design tool. There are no colors, fonts or pixel nudging: the output is an honest gray wireframe for agreeing on structure before anyone argues about style. For the real pixels, take the SVG into Figma, Inkscape or Illustrator.</p>
+
+    <!-- Adsterra Banner 300x250, code exactly as issued -->
+    <div id="ad-slot" data-ad-state="live" class="mt-8 flex flex-col items-center">
+      <p class="mb-2 text-[10px] uppercase tracking-wide text-slate-500">Advertisement</p>
+      <script>
+        atOptions = {
+          'key' : 'c58f2eb2fdccfbf114d92142ae556f4d',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/c58f2eb2fdccfbf114d92142ae556f4d"></script>
+    </div>
+    <nav data-related class="mt-8 text-sm text-slate-400" aria-label="Related"><p class="mb-2 text-xs uppercase tracking-wide text-slate-500">Related</p><div class="flex flex-wrap gap-x-4 gap-y-1"><a class="text-emerald-400 hover:underline" href="../json-formatter/">JSON Formatter</a><a class="text-emerald-400 hover:underline" href="../base64/">Base64 Encoder / Decoder</a><a class="text-emerald-400 hover:underline" href="../">All tools</a></div></nav>
+    <footer class="mt-10 border-t border-slate-800 pt-4 text-xs text-slate-500">
+      <a href="../" class="hover:text-emerald-400">Row &amp; Formula</a> &middot; free, runs in your browser
+    </footer>
+  </div>
+
+<script>
+const $=id=>document.getElementById(id);
+const PAD=16, GAP=10, BARH=34;
+// ---------- parser ----------
+function parse(src){
+  const lines=src.split('\n');
+  const root={type:'col',children:[]};
+  const stack=[{indent:-1,node:root}];
+  let screen=null, lineNo=0;
+  for(const raw of lines){
+    lineNo++;
+    if(!raw.trim()) continue;
+    const indent=raw.match(/^ */)[0].length;
+    const line=raw.trim();
+    const sm=line.match(/^screen\s+(\d+)x(\d+)\s*(.*)$/);
+    if(sm){
+      screen={w:+sm[1],h:+sm[2],title:(sm[3]||'').replace(/^"|"$/g,'')};
+      continue;
+    }
+    const m=line.match(/^(\w+)\s*(?:"([^"]*)")?\s*(\w+)?\s*$/);
+    if(!m) throw new Error('Line '+lineNo+': cannot read "'+line+'"');
+    const [,kw,label,variant]=m;
+    const known=['row','col','heading','text','input','button','link','checkbox','radio','select','image','box','divider','spacer'];
+    if(!known.includes(kw)) throw new Error('Line '+lineNo+': unknown element "'+kw+'" (see the reference below the editor)');
+    const node={type:kw,label:label||'',variant:variant||'',children:[]};
+    while(stack.length>1 && indent<=stack[stack.length-1].indent) stack.pop();
+    stack[stack.length-1].node.children.push(node);
+    stack.push({indent,node});
+  }
+  return {root,screen};
+}
+// ---------- layout + SVG ----------
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const FONT='font-family="system-ui,Segoe UI,Arial,sans-serif"';
+function prefH(n){
+  switch(n.type){
+    case 'heading': return 38;
+    case 'text': case 'link': return 24;
+    case 'input': case 'button': case 'select': return 40;
+    case 'checkbox': case 'radio': return 26;
+    case 'image': return 150;
+    case 'divider': return 12;
+    case 'spacer': return 20;
+    default: return 90; // box
+  }
+}
+function layout(n,x,y,w){
+  // returns {h, svg}
+  const gap=GAP;
+  if(n.type==='col'||n.type==='row'){
+    const kids=n.children.filter(c=>c.type!=='col'&&c.type!=='row'||true);
+    if(!kids.length) return {h:0,svg:''};
+    if(n.type==='col'){
+      let cy=y, parts=[];
+      for(const k of kids){
+        const r=layout(k,x,cy,w);
+        parts.push(r.svg); cy+=r.h+gap;
+      }
+      return {h:cy-y-gap,svg:parts.join('')};
+    }else{
+      const cw=(w-gap*(kids.length-1))/kids.length;
+      let cx=x, parts=[], maxh=0;
+      for(const k of kids){
+        const r=layout(k,cx,y,cw);
+        parts.push(r.svg); maxh=Math.max(maxh,r.h); cx+=cw+gap;
+      }
+      return {h:maxh,svg:parts.join('')};
+    }
+  }
+  const h=prefH(n);
+  const lbl=esc(n.label);
+  const cx=x+w/2, midY=y+h/2;
+  let svg='';
+  const rect=(fill,stroke,rx=6)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
+  switch(n.type){
+    case 'heading':
+      svg=`<text x="${x}" y="${y+26}" font-size="22" font-weight="700" fill="#111" ${FONT}>${lbl}</text>`; break;
+    case 'text':
+      svg=`<text x="${x}" y="${y+16}" font-size="13" fill="#555" ${FONT}>${lbl}</text>`; break;
+    case 'input':
+      svg=rect('#fff','#999')+`<text x="${x+10}" y="${midY+4}" font-size="13" fill="#999" ${FONT}>${lbl}</text>`; break;
+    case 'select':
+      svg=rect('#fff','#999')+`<text x="${x+10}" y="${midY+4}" font-size="13" fill="#333" ${FONT}>${lbl}</text><text x="${x+w-18}" y="${midY+4}" font-size="12" fill="#666" ${FONT}>&#9662;</text>`; break;
+    case 'button':
+      if(n.variant==='primary') svg=rect('#333','#333')+`<text x="${cx}" y="${midY+4}" font-size="13" font-weight="600" fill="#fff" text-anchor="middle" ${FONT}>${lbl}</text>`;
+      else svg=rect('#fff','#666')+`<text x="${cx}" y="${midY+4}" font-size="13" fill="#333" text-anchor="middle" ${FONT}>${lbl}</text>`;
+      break;
+    case 'link':
+      svg=`<text x="${x}" y="${midY+4}" font-size="13" fill="#1a56db" text-decoration="underline" ${FONT}>${lbl}</text>`; break;
+    case 'checkbox':
+      svg=`<rect x="${x}" y="${midY-8}" width="16" height="16" rx="3" fill="#fff" stroke="#999" stroke-width="1.5"/><text x="${x+24}" y="${midY+4}" font-size="13" fill="#333" ${FONT}>${lbl}</text>`; break;
+    case 'radio':
+      svg=`<circle cx="${x+8}" cy="${midY}" r="8" fill="#fff" stroke="#999" stroke-width="1.5"/><text x="${x+24}" y="${midY+4}" font-size="13" fill="#333" ${FONT}>${lbl}</text>`; break;
+    case 'image':
+      svg=rect('#eee','#999')+`<line x1="${x}" y1="${y}" x2="${x+w}" y2="${y+h}" stroke="#bbb" stroke-width="1.5"/><line x1="${x+w}" y1="${y}" x2="${x}" y2="${y+h}" stroke="#bbb" stroke-width="1.5"/>`+(lbl?`<text x="${cx}" y="${midY+4}" font-size="12" fill="#777" text-anchor="middle" ${FONT}>${lbl}</text>`:''); break;
+    case 'divider':
+      svg=`<line x1="${x}" y1="${y+6}" x2="${x+w}" y2="${y+6}" stroke="#ccc" stroke-width="1.5"/>`; break;
+    case 'spacer':
+      svg=''; break;
+    default: // box
+      svg=rect('#f5f5f5','#bbb')+(lbl?`<text x="${cx}" y="${midY+4}" font-size="13" fill="#777" text-anchor="middle" ${FONT}>${lbl}</text>`:'');
+  }
+  return {h,svg};
+}
+function render(){
+  $('err').textContent='';
+  let parsed;
+  try{ parsed=parse($('src').value); }
+  catch(e){ $('err').textContent=e.message; return; }
+  const {root,screen}=parsed;
+  const W=screen?screen.w:760;
+  const content=layout(root,PAD,PAD,W-2*PAD);
+  const titleBar=screen&&screen.title?BARH:0;
+  const H=screen?Math.max(screen.h, content.h+2*PAD+titleBar):content.h+2*PAD;
+  let svg='';
+  svg+=`<rect x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fff" stroke="#ccc" stroke-width="1.5"/>`;
+  let body=content.svg;
+  if(titleBar){
+    svg+=`<rect x="0" y="0" width="${W}" height="${BARH}" rx="10" fill="#f0f0f0"/><rect x="0" y="${BARH/2}" width="${W}" height="${BARH/2}" fill="#f0f0f0"/><line x1="0" y1="${BARH}" x2="${W}" y2="${BARH}" stroke="#ddd"/>`;
+    svg+=`<circle cx="16" cy="${BARH/2}" r="4" fill="#ccc"/><circle cx="30" cy="${BARH/2}" r="4" fill="#ccc"/><circle cx="44" cy="${BARH/2}" r="4" fill="#ccc"/>`;
+    svg+=`<text x="${W/2}" y="${BARH/2+4}" font-size="12" fill="#777" text-anchor="middle" ${FONT}>${esc(screen.title)}</text>`;
+    // re-layout below the title bar
+    const c2=layout(root,PAD,BARH+PAD,W-2*PAD);
+    body=c2.svg;
+  }
+  const full=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${svg}${body}</svg>`;
+  $('stage').innerHTML=full;
+}
+function download(name,blob){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+$('dlsvg').onclick=()=>{
+  const el=$('stage').querySelector('svg');
+  if(!el) return;
+  download('wireframe.svg',new Blob([new XMLSerializer().serializeToString(el)],{type:'image/svg+xml'}));
+};
+$('dlpng').onclick=()=>{
+  const el=$('stage').querySelector('svg');
+  if(!el) return;
+  const s=new XMLSerializer().serializeToString(el);
+  const img=new Image();
+  img.onload=()=>{
+    const cv=document.createElement('canvas');
+    cv.width=el.width.baseVal.value*2; cv.height=el.height.baseVal.value*2;
+    const x=cv.getContext('2d');
+    x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height);
+    x.drawImage(img,0,0,cv.width,cv.height);
+    cv.toBlob(b=>download('wireframe.png',b),'image/png');
+  };
+  img.src='data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(s)));
+};
+let t;
+$('src').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(render,150)});
+render();
+</script><script data-goatcounter="https://rowandformula.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

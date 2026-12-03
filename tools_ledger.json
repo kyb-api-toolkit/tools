@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T16:10:00+02:00",
+  "updated_at": "2026-12-03T16:20:00+02:00",
   "notes": "One entry per live tool. source_thread is the public thread that motivated it (or the seed source for the first tool).",
   "tools": [
     {
@@ -99,6 +99,13 @@
       "source_thread": "organic",
       "source_signal": "evergreen dev demand; pairs with json-formatter and dev.to audience",
       "created_at": "2026-12-03T16:10:00+02:00"
+    },
+    {
+      "tool_slug": "wireframe-from-text",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/wireframe-from-text/",
+      "source_thread": "https://softwarerecs.stackexchange.com/questions/95772/what-software-provides-a-markup-language-for-wireframing",
+      "source_signal": "stated request: 'What software provides a markup language for wireframing?' (softwarerecs, wants Mermaid-style speed for wireframes)",
+      "created_at": "2026-12-03T16:20:00+02:00"
     }
   ],
   "guides": [
