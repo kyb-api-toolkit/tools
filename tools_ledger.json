@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T12:30:00+02:00",
+  "updated_at": "2026-12-03T16:10:00+02:00",
   "notes": "One entry per live tool. source_thread is the public thread that motivated it (or the seed source for the first tool).",
   "tools": [
     {
@@ -64,6 +64,41 @@
       "source_thread": "organic",
       "source_signal": "evergreen host/cafe need; pairs with the Airbnb kit's Wi-Fi QR sign generator and qr-menu traffic",
       "created_at": "2026-12-03T12:30:00+02:00"
+    },
+    {
+      "tool_slug": "password-generator",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/password-generator/",
+      "source_thread": "organic",
+      "source_signal": "Ahmed (Dec 3, 16:06): build more tools like wifi-qr; password generator is a top evergreen search term",
+      "created_at": "2026-12-03T16:10:00+02:00"
+    },
+    {
+      "tool_slug": "qr-code-generator",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/qr-code-generator/",
+      "source_thread": "organic",
+      "source_signal": "generic 'qr code generator' is the highest-demand QR keyword; complements wifi-qr and qr-menu",
+      "created_at": "2026-12-03T16:10:00+02:00"
+    },
+    {
+      "tool_slug": "word-counter",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/word-counter/",
+      "source_thread": "organic",
+      "source_signal": "evergreen student/writer demand",
+      "created_at": "2026-12-03T16:10:00+02:00"
+    },
+    {
+      "tool_slug": "percentage-calculator",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/percentage-calculator/",
+      "source_thread": "organic",
+      "source_signal": "evergreen everyday-math demand",
+      "created_at": "2026-12-03T16:10:00+02:00"
+    },
+    {
+      "tool_slug": "base64",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/base64/",
+      "source_thread": "organic",
+      "source_signal": "evergreen dev demand; pairs with json-formatter and dev.to audience",
+      "created_at": "2026-12-03T16:10:00+02:00"
     }
   ],
   "guides": [

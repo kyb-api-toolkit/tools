@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Word Counter - words, characters, sentences, reading time - Row &amp; Formula</title>
+<meta name="description" content="Count words, characters, sentences and paragraphs as you type, plus reading time. No limits, no signup, and the text never leaves your browser.">
+  <link rel="canonical" href="https://kyb-api-toolkit.github.io/tools/word-counter/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Row &amp; Formula">
+  <meta property="og:title" content="Free Word Counter - words, characters, sentences, reading time">
+  <meta property="og:description" content="Count words, characters, sentences and paragraphs as you type, plus reading time. No limits, no signup, and the text never leaves your browser.">
+  <meta property="og:url" content="https://kyb-api-toolkit.github.io/tools/word-counter/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Free Word Counter - words, characters, sentences, reading time">
+  <meta name="twitter:description" content="Count words, characters, sentences and paragraphs as you type, plus reading time. No limits, no signup, and the text never leaves your browser.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Word Counter", "url": "https://kyb-api-toolkit.github.io/tools/word-counter/", "description": "Count words, characters, sentences and paragraphs as you type, plus reading time. Runs in the browser; the text is never uploaded.", "publisher": {"@type": "Organization", "name": "Row & Formula"}, "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>tailwind.config={darkMode:"class",theme:{extend:{fontFamily:{sans:["Inter","sans-serif"],mono:["JetBrains Mono","monospace"]}}}}</script>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-200 antialiased font-sans">
+  <div class="mx-auto max-w-3xl px-4 py-6 sm:py-10">
+    <nav class="text-xs text-slate-500"><a href="../" class="hover:text-emerald-400">&larr; Row &amp; Formula tools</a></nav>
+    <h1 class="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl">Free word counter</h1>
+    <p class="mt-2 text-sm leading-relaxed text-slate-400">Paste or type below and the counts update as you go. No character limit, no account, and the text never leaves your browser.</p>
+
+    <section class="mt-6">
+      <textarea id="t" rows="10" class="w-full rounded-2xl border border-slate-700 bg-slate-900/60 px-4 py-3 text-sm leading-relaxed text-slate-100 focus:border-emerald-500 focus:outline-none" placeholder="Start typing or paste your text here...">The quick brown fox jumps over the lazy dog. This sentence has nine words and counts as one sentence. Delete this example and paste your own text: essays, posts, captions or a whole chapter.
+
+A blank line starts a new paragraph.</textarea>
+      <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3 text-center"><p id="words" class="text-2xl font-bold text-white">0</p><p class="text-xs text-slate-500">Words</p></div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3 text-center"><p id="chars" class="text-2xl font-bold text-white">0</p><p class="text-xs text-slate-500">Characters</p></div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3 text-center"><p id="charsns" class="text-2xl font-bold text-white">0</p><p class="text-xs text-slate-500">Characters (no spaces)</p></div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3 text-center"><p id="sents" class="text-2xl font-bold text-white">0</p><p class="text-xs text-slate-500">Sentences</p></div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3 text-center"><p id="paras" class="text-2xl font-bold text-white">0</p><p class="text-xs text-slate-500">Paragraphs</p></div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3 text-center"><p id="rt" class="text-2xl font-bold text-white">0:00</p><p class="text-xs text-slate-500">Reading time</p></div>
+      </div>
+    </section>
+
+    <h2 class="mt-8 text-base font-semibold text-white">How the counts work</h2>
+    <ul class="mt-2 space-y-1 text-sm text-slate-300 list-disc pl-5">
+      <li>Words: runs of text split on whitespace, so "state-of-the-art" is one word.</li>
+      <li>Sentences: chunks ending in a full stop, question mark or exclamation mark.</li>
+      <li>Paragraphs: blocks separated by a blank line.</li>
+      <li>Reading time: 200 words per minute, a common average for adults.</li>
+    </ul>
+    <p class="mt-3 text-sm leading-relaxed text-slate-400">Common targets: a tweet is 280 characters, a meta description about 155, a blog post introduction 100 to 150 words.</p>
+
+    <!-- Adsterra Banner 300x250, code exactly as issued -->
+    <div id="ad-slot" data-ad-state="live" class="mt-8 flex flex-col items-center">
+      <p class="mb-2 text-[10px] uppercase tracking-wide text-slate-500">Advertisement</p>
+      <script>
+        atOptions = {
+          'key' : 'c58f2eb2fdccfbf114d92142ae556f4d',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/c58f2eb2fdccfbf114d92142ae556f4d"></script>
+    </div>
+    <nav data-related class="mt-8 text-sm text-slate-400" aria-label="Related"><p class="mb-2 text-xs uppercase tracking-wide text-slate-500">Related</p><div class="flex flex-wrap gap-x-4 gap-y-1"><a class="text-emerald-400 hover:underline" href="../json-formatter/">JSON Formatter</a><a class="text-emerald-400 hover:underline" href="../password-generator/">Password Generator</a><a class="text-emerald-400 hover:underline" href="../">All tools</a></div></nav>
+    <footer class="mt-10 border-t border-slate-800 pt-4 text-xs text-slate-500">
+      <a href="../" class="hover:text-emerald-400">Row &amp; Formula</a> &middot; free, runs in your browser
+    </footer>
+  </div>
+
+<script>
+const $=id=>document.getElementById(id);
+function count(){
+  const t=$('t').value;
+  const words=(t.match(/\S+/g)||[]).length;
+  const chars=t.length;
+  const charsns=(t.match(/\S/g)||[]).length;
+  const sents=(t.replace(/\s+/g,' ').match(/[^.!?]+[.!?]+/g)||[]).length|| (words?1:0);
+  const paras=t.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean).length;
+  const sec=Math.round(words/200*60);
+  $('words').textContent=words;
+  $('chars').textContent=chars;
+  $('charsns').textContent=charsns;
+  $('sents').textContent=sents;
+  $('paras').textContent=paras;
+  $('rt').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+}
+$('t').addEventListener('input',count);
+count();
+</script><script data-goatcounter="https://rowandformula.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

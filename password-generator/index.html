@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Password Generator - strong random passwords, made in your browser - Row &amp; Formula</title>
+<meta name="description" content="Generate strong random passwords locally in your browser: pick length and character sets, see the entropy, copy in one tap. Nothing is sent anywhere.">
+  <link rel="canonical" href="https://kyb-api-toolkit.github.io/tools/password-generator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Row &amp; Formula">
+  <meta property="og:title" content="Free Password Generator - strong random passwords, made in your browser">
+  <meta property="og:description" content="Generate strong random passwords locally in your browser: pick length and character sets, see the entropy, copy in one tap. Nothing is sent anywhere.">
+  <meta property="og:url" content="https://kyb-api-toolkit.github.io/tools/password-generator/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Free Password Generator - strong random passwords, made in your browser">
+  <meta name="twitter:description" content="Generate strong random passwords locally in your browser: pick length and character sets, see the entropy, copy in one tap. Nothing is sent anywhere.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Password Generator", "url": "https://kyb-api-toolkit.github.io/tools/password-generator/", "description": "Generate strong random passwords locally in your browser. Pick length and character sets, see the entropy, copy in one tap. Nothing is uploaded.", "publisher": {"@type": "Organization", "name": "Row & Formula"}, "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>tailwind.config={darkMode:"class",theme:{extend:{fontFamily:{sans:["Inter","sans-serif"],mono:["JetBrains Mono","monospace"]}}}}</script>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-200 antialiased font-sans">
+  <div class="mx-auto max-w-3xl px-4 py-6 sm:py-10">
+    <nav class="text-xs text-slate-500"><a href="../" class="hover:text-emerald-400">&larr; Row &amp; Formula tools</a></nav>
+    <h1 class="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl">Free password generator</h1>
+    <p class="mt-2 text-sm leading-relaxed text-slate-400">Strong random passwords made with your browser's crypto random source. Nothing is sent to any server: you can disconnect from the internet and it still works.</p>
+
+    <section class="mt-6 rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+      <div class="flex flex-wrap items-center gap-3">
+        <output id="pw" class="min-w-0 flex-1 break-all rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-base text-emerald-300"></output>
+        <button id="copy" class="rounded-lg border border-emerald-700 px-4 py-2 text-sm font-semibold text-emerald-300 hover:border-emerald-500">Copy</button>
+        <button id="go" class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-500">New password</button>
+      </div>
+      <p id="strength" class="mt-2 text-xs text-slate-500"></p>
+      <div class="mt-4">
+        <label class="block text-sm text-slate-400">Length: <span id="lenval" class="text-slate-200">16</span></label>
+        <input id="len" type="range" min="4" max="64" value="16" class="mt-1 w-full accent-emerald-500">
+      </div>
+      <div class="mt-3 grid gap-2 sm:grid-cols-2 text-sm text-slate-300">
+        <label class="flex items-center gap-2"><input id="lower" type="checkbox" checked class="h-4 w-4 rounded border-slate-600 bg-slate-950 text-emerald-600 focus:ring-emerald-500"> Lowercase (a-z)</label>
+        <label class="flex items-center gap-2"><input id="upper" type="checkbox" checked class="h-4 w-4 rounded border-slate-600 bg-slate-950 text-emerald-600 focus:ring-emerald-500"> Uppercase (A-Z)</label>
+        <label class="flex items-center gap-2"><input id="digits" type="checkbox" checked class="h-4 w-4 rounded border-slate-600 bg-slate-950 text-emerald-600 focus:ring-emerald-500"> Digits (0-9)</label>
+        <label class="flex items-center gap-2"><input id="symbols" type="checkbox" checked class="h-4 w-4 rounded border-slate-600 bg-slate-950 text-emerald-600 focus:ring-emerald-500"> Symbols (!@#$%...)</label>
+        <label class="flex items-center gap-2 sm:col-span-2"><input id="noambig" type="checkbox" class="h-4 w-4 rounded border-slate-600 bg-slate-950 text-emerald-600 focus:ring-emerald-500"> Avoid look-alikes (l, 1, I, O, 0) for passwords read out loud or typed from paper</label>
+      </div>
+    </section>
+
+    <h2 class="mt-8 text-base font-semibold text-white">How long is long enough?</h2>
+    <p class="mt-2 text-sm leading-relaxed text-slate-400">Length beats cleverness. A 16-character password drawn from all four sets has about 101 bits of entropy, far beyond online guessing. For most accounts, 16 random characters is plenty; use 20 or more for a password manager's master password. The line under each password shows its entropy, so you can see what each checkbox buys you.</p>
+
+    <h2 class="mt-6 text-base font-semibold text-white">Why local generation matters</h2>
+    <p class="mt-2 text-sm leading-relaxed text-slate-400">A password made on someone else's server asks you to trust their logs. This page uses <code class="text-slate-200">crypto.getRandomValues</code>, the same random source your browser uses for security keys, and never touches the network. View the page source if you want to check: the whole tool is one file.</p>
+
+    <!-- Adsterra Banner 300x250, code exactly as issued -->
+    <div id="ad-slot" data-ad-state="live" class="mt-8 flex flex-col items-center">
+      <p class="mb-2 text-[10px] uppercase tracking-wide text-slate-500">Advertisement</p>
+      <script>
+        atOptions = {
+          'key' : 'c58f2eb2fdccfbf114d92142ae556f4d',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/c58f2eb2fdccfbf114d92142ae556f4d"></script>
+    </div>
+    <nav data-related class="mt-8 text-sm text-slate-400" aria-label="Related"><p class="mb-2 text-xs uppercase tracking-wide text-slate-500">Related</p><div class="flex flex-wrap gap-x-4 gap-y-1"><a class="text-emerald-400 hover:underline" href="../wifi-qr/">Wi-Fi QR Code Generator</a><a class="text-emerald-400 hover:underline" href="../json-formatter/">JSON Formatter</a><a class="text-emerald-400 hover:underline" href="../">All tools</a></div></nav>
+    <footer class="mt-10 border-t border-slate-800 pt-4 text-xs text-slate-500">
+      <a href="../" class="hover:text-emerald-400">Row &amp; Formula</a> &middot; free, runs in your browser
+    </footer>
+  </div>
+
+<script>
+const $=id=>document.getElementById(id);
+const SETS={
+  lower:'abcdefghijklmnopqrstuvwxyz',
+  upper:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+  digits:'0123456789',
+  symbols:'!@#$%^&*()-_=+[]{};:,.<>?/~'
+};
+const AMBIG=/[l1IO0]/g;
+function rand(max){ // unbiased pick from crypto random
+  const range=Math.floor(0x100000000/max)*max, buf=new Uint32Array(1);
+  let x; do{crypto.getRandomValues(buf); x=buf[0];}while(x>=range);
+  return x%max;
+}
+function generate(){
+  let pool='';
+  for(const k of ['lower','upper','digits','symbols']) if($(k).checked) pool+=SETS[k];
+  if(!pool){$('strength').textContent='Pick at least one character set.';$('pw').textContent='';return}
+  if($('noambig').checked) pool=pool.replace(AMBIG,'');
+  const n=+$('len').value;
+  let out='';
+  for(let i=0;i<n;i++) out+=pool[rand(pool.length)];
+  $('pw').textContent=out;
+  const bits=Math.round(n*Math.log2(pool.length));
+  $('strength').textContent='About '+bits+' bits of entropy ('+n+' characters from a set of '+pool.length+'). '+(bits>=80?'Strong enough for important accounts.':bits>=50?'Fine for low-stakes accounts; add length for important ones.':'Too weak for anything real: add length or character sets.');
+}
+$('go').onclick=generate;
+$('len').oninput=()=>{$('lenval').textContent=$('len').value;generate()};
+for(const k of ['lower','upper','digits','symbols','noambig']) $(k).onchange=generate;
+$('copy').onclick=async()=>{
+  const t=$('pw').textContent; if(!t)return;
+  try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied';}
+  catch(e){const r=document.createRange();r.selectNodeContents($('pw'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copy').textContent='Selected';}
+  setTimeout(()=>$('copy').textContent='Copy',1500);
+};
+generate();
+</script><script data-goatcounter="https://rowandformula.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

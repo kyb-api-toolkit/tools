@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Percentage Calculator - percent of, what percent, percent change - Row &amp; Formula</title>
+<meta name="description" content="Three everyday percentage questions answered as you type: what is X% of Y, X is what percent of Y, and the percent change from X to Y. Free, no signup.">
+  <link rel="canonical" href="https://kyb-api-toolkit.github.io/tools/percentage-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Row &amp; Formula">
+  <meta property="og:title" content="Free Percentage Calculator - percent of, what percent, percent change">
+  <meta property="og:description" content="Three everyday percentage questions answered as you type: what is X% of Y, X is what percent of Y, and the percent change from X to Y. Free, no signup.">
+  <meta property="og:url" content="https://kyb-api-toolkit.github.io/tools/percentage-calculator/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Free Percentage Calculator - percent of, what percent, percent change">
+  <meta name="twitter:description" content="Three everyday percentage questions answered as you type: what is X% of Y, X is what percent of Y, and the percent change from X to Y. Free, no signup.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Percentage Calculator", "url": "https://kyb-api-toolkit.github.io/tools/percentage-calculator/", "description": "Answer the three everyday percentage questions: X% of Y, X is what percent of Y, and percent change from X to Y. Runs in the browser.", "publisher": {"@type": "Organization", "name": "Row & Formula"}, "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>tailwind.config={darkMode:"class",theme:{extend:{fontFamily:{sans:["Inter","sans-serif"],mono:["JetBrains Mono","monospace"]}}}}</script>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-200 antialiased font-sans">
+  <div class="mx-auto max-w-3xl px-4 py-6 sm:py-10">
+    <nav class="text-xs text-slate-500"><a href="../" class="hover:text-emerald-400">&larr; Row &amp; Formula tools</a></nav>
+    <h1 class="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl">Free percentage calculator</h1>
+    <p class="mt-2 text-sm leading-relaxed text-slate-400">The three percentage questions that come up in shops, tips and bills, answered as you type. No signup, nothing uploaded.</p>
+
+    <section class="mt-6 space-y-4">
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+        <p class="text-sm text-slate-300">What is
+          <input id="a1" type="number" value="15" class="mx-1 w-24 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-slate-100 focus:border-emerald-500 focus:outline-none"> % of
+          <input id="a2" type="number" value="80" class="mx-1 w-24 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-slate-100 focus:border-emerald-500 focus:outline-none"> ?</p>
+        <p class="mt-2 text-lg font-semibold text-emerald-300" id="r1"></p>
+        <p class="mt-1 text-xs text-slate-500">Tips, discounts, tax: 15% of an 80 bill is the tip.</p>
+      </div>
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+        <p class="text-sm text-slate-300">
+          <input id="b1" type="number" value="12" class="mx-1 w-24 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-slate-100 focus:border-emerald-500 focus:outline-none"> is what percent of
+          <input id="b2" type="number" value="80" class="mx-1 w-24 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-slate-100 focus:border-emerald-500 focus:outline-none"> ?</p>
+        <p class="mt-2 text-lg font-semibold text-emerald-300" id="r2"></p>
+        <p class="mt-1 text-xs text-slate-500">Test scores, progress: 12 out of 80 answered.</p>
+      </div>
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+        <p class="text-sm text-slate-300">Percent change from
+          <input id="c1" type="number" value="50" class="mx-1 w-24 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-slate-100 focus:border-emerald-500 focus:outline-none"> to
+          <input id="c2" type="number" value="65" class="mx-1 w-24 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-slate-100 focus:border-emerald-500 focus:outline-none"> ?</p>
+        <p class="mt-2 text-lg font-semibold text-emerald-300" id="r3"></p>
+        <p class="mt-1 text-xs text-slate-500">Price moves, growth: a price rising from 50 to 65.</p>
+      </div>
+    </section>
+
+    <h2 class="mt-8 text-base font-semibold text-white">The formulas, so you can check</h2>
+    <ul class="mt-2 space-y-1 text-sm text-slate-300 list-disc pl-5">
+      <li>X% of Y = X &times; Y &divide; 100</li>
+      <li>X as a percent of Y = X &divide; Y &times; 100</li>
+      <li>Percent change = (new &minus; old) &divide; old &times; 100; a negative result is a decrease</li>
+    </ul>
+    <p class="mt-3 text-sm leading-relaxed text-slate-400">Watch the classic trap: a price that drops 20% and then rises 20% is not back where it started. 100 falls to 80, and 20% of 80 is 16, so it recovers only to 96.</p>
+
+    <!-- Adsterra Banner 300x250, code exactly as issued -->
+    <div id="ad-slot" data-ad-state="live" class="mt-8 flex flex-col items-center">
+      <p class="mb-2 text-[10px] uppercase tracking-wide text-slate-500">Advertisement</p>
+      <script>
+        atOptions = {
+          'key' : 'c58f2eb2fdccfbf114d92142ae556f4d',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/c58f2eb2fdccfbf114d92142ae556f4d"></script>
+    </div>
+    <nav data-related class="mt-8 text-sm text-slate-400" aria-label="Related"><p class="mb-2 text-xs uppercase tracking-wide text-slate-500">Related</p><div class="flex flex-wrap gap-x-4 gap-y-1"><a class="text-emerald-400 hover:underline" href="../word-counter/">Word Counter</a><a class="text-emerald-400 hover:underline" href="../cut-list/">Cut List Calculator</a><a class="text-emerald-400 hover:underline" href="../">All tools</a></div></nav>
+    <footer class="mt-10 border-t border-slate-800 pt-4 text-xs text-slate-500">
+      <a href="../" class="hover:text-emerald-400">Row &amp; Formula</a> &middot; free, runs in your browser
+    </footer>
+  </div>
+
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat($(id).value);return isNaN(v)?null:v};
+const fmt=x=>{const r=Math.round(x*10000)/10000;return r.toLocaleString('en-US',{maximumFractionDigits:4})};
+function calc(){
+  const a1=num('a1'),a2=num('a2'),b1=num('b1'),b2=num('b2'),c1=num('c1'),c2=num('c2');
+  $('r1').textContent=(a1===null||a2===null)?'Enter both numbers.':fmt(a1*a2/100);
+  $('r2').textContent=(b1===null||b2===null)?'Enter both numbers.':(b2===0?'Cannot divide by zero.':fmt(b1/b2*100)+'%');
+  $('r3').textContent=(c1===null||c2===null)?'Enter both numbers.':(c1===0?'Cannot divide by zero.':(()=>{const p=(c2-c1)/Math.abs(c1)*100;return fmt(Math.abs(p))+'% '+(p>0?'increase':p<0?'decrease':'(no change)');})());
+}
+for(const id of ['a1','a2','b1','b2','c1','c2']) $(id).addEventListener('input',calc);
+calc();
+</script><script data-goatcounter="https://rowandformula.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
