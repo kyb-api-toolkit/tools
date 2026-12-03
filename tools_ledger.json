@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T06:35:00+02:00",
+  "updated_at": "2026-12-03T12:30:00+02:00",
   "notes": "One entry per live tool. source_thread is the public thread that motivated it (or the seed source for the first tool).",
   "tools": [
     {
@@ -57,6 +57,13 @@
       "source_thread": "",
       "source_signal": "Built by a sibling task agent (agent-01M8SZWKB3A1APHZCSX3M3RQEJ), deployed via Main request 2 Dec 2026. Single-file, menu data compressed into the URL hash, MIT qrcode-generator inlined.",
       "created_at": "2026-12-02T01:55:00+02:00"
+    },
+    {
+      "tool_slug": "wifi-qr",
+      "live_url": "https://kyb-api-toolkit.github.io/tools/wifi-qr/",
+      "source_thread": "organic",
+      "source_signal": "evergreen host/cafe need; pairs with the Airbnb kit's Wi-Fi QR sign generator and qr-menu traffic",
+      "created_at": "2026-12-03T12:30:00+02:00"
     }
   ],
   "guides": [
